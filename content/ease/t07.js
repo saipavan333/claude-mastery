@@ -66,9 +66,9 @@ var E=window.EASE, VZ=window.VZ;
   s.text(200,186,"AUTONOMY DIAL (PERMISSION MODES)","sm h");
   m.forEach(function(t,i){s.box(14+i*128,198,116,34,t,null,["b","v","a"][i],{rx:8})});
   E["7.4"]={
-    plain:"<p>Claude Code has three kinds of controls.</p><p><b>Slash commands</b> are typed shortcuts like <code>/help</code>, <code>/context</code> or <code>/compact</code>. <b>Permission modes</b> set how much it may do without asking: ask first, plan only, or accept edits automatically.</p><p><b>Checkpoints</b> are saved before each change. If a step goes wrong, <code>/rewind</code> takes you back.</p>",
+    plain:"<p>Claude Code has three kinds of controls.</p><p><b>Slash commands</b> are typed shortcuts like <code>/help</code>, <code>/context</code> or <code>/compact</code>. <b>Permission modes</b> set how much it may do without asking: plan only, ask first, accept edits, or auto, where a safety classifier checks each action. The terminal now starts in auto, so check the status bar.</p><p><b>Checkpoints</b> are saved before each change. If a step goes wrong, <code>/rewind</code> takes you back.</p>",
     map:[["Controller buttons","Slash commands"],["Difficulty setting","Permission mode"],["Save points","Checkpoints"],["Loading a save","/rewind"]],
-    breaks:"A game save restores everything. A checkpoint covers Claude's file edits; things that left your computer, like a deployed site or a sent message, don't come back.",
+    breaks:"A game save restores everything. A checkpoint covers only edits Claude makes with its own file tools; files changed by a shell command aren't covered, and things that left your computer, like a deployed site or a sent message, don't come back.",
     viz:{svg:s.svg(),cap:"Top: a save point before every edit, and /rewind jumps back. Bottom: how much freedom each mode gives."},
     line:"Use shortcuts to steer, modes to set freedom, and checkpoints to undo."
   };

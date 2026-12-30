@@ -18,7 +18,7 @@ window.LESSONS = window.LESSONS || {};
 window.COURSE = {
   name: "Claude Mastery",
   tagline: "Zero to Operator — the complete course on Claude",
-  version: "1.3 · November 2026",
+  version: "1.4 · December 2026",
   phases: [
     { id: "A", name: "Foundations", blurb: "How Claude actually works — the mental model everything else stands on." },
     { id: "B", name: "The Craft", blurb: "Prompting: the highest-leverage skill of the decade." },
@@ -208,5 +208,17 @@ window.TRACKS = [
       { id: "16.4", title: "Build-Along: Ship a Skill (Skills API)", min: 20 },
       { id: "16.5", title: "Build-Along: The Document-Intelligence Agent (Files API)", min: 22 },
       { id: "16.6", title: "Sell a Vertical: Industry Plugins & the Packaged Agent", min: 18 }
+    ]},
+  { id: "t17", n: 17, phase: "E", icon: "✺", level: "L3",
+    title: "Work Like Claude: The Mastery Dojo",
+    blurb: "The habits behind expert work, each learned by doing: run the agent loop yourself, define done, catch false claims, delegate safely, choose models by test, upgrade to the 5.6 API and build a tested Claude Code mod.",
+    lessons: [
+      { id: "17.1", title: "The Five Gates: How Claude Works a Hard Problem", min: 18 },
+      { id: "17.2", title: "Define Done: Briefs That Check Themselves", min: 16 },
+      { id: "17.3", title: "Verify Like a Skeptic", min: 16 },
+      { id: "17.4", title: "How Much Freedom? Delegating to Agents", min: 18 },
+      { id: "17.5", title: "Choose Model and Effort by Test", min: 18 },
+      { id: "17.6", title: "Upgrade to 5.6 Without Breaking Things", min: 22 },
+      { id: "17.7", title: "Build-Along: Your First Claude Code Mod", min: 25 }
     ]}
 ];

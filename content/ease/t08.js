@@ -101,7 +101,7 @@ function tri85(on){
   return s.svg();
 }
 E["8.5"]={
-  plain:"<p><b>Prompt injection</b> is when text hidden in something Claude reads, like a web page or an email, tries to give it orders.</p><p>It gets truly dangerous when one agent has all three of these at once: access to your private data, exposure to untrusted content, and a way to send things out. Together they're called the <b>lethal trifecta</b>.</p><p>The best defence is to remove one of the three. Where you can't, add approvals and limits, and assume injection will happen.</p>",
+  plain:"<p><b>Prompt injection</b> is when text hidden in something Claude reads, like a web page or an email, tries to give it orders.</p><p>It gets truly dangerous when one agent has all three of these at once: access to your private data, exposure to untrusted content, and a way to send things out. Together they're called the <b>lethal trifecta</b>.</p><p>The best defense is to remove one of the three. Where you can't, add approvals and limits, and assume injection will happen.</p>",
   map:[["The house keys","Private data the agent can read"],["Letters from strangers","Untrusted content (pages, emails, files)"],["A phone to call out","A way to send data away (email, web requests)"],["The tricky letter","A prompt injection"]],
   breaks:"A sensible helper might spot a suspicious letter. A model can't reliably tell instructions from data, so don't rely on it noticing the trick.",
   viz:{cap:"Toggle the three powers. The agent is only in the danger zone when all three are on together."},

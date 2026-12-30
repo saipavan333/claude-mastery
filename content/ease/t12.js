@@ -1,6 +1,6 @@
 /* Pass 2 — Track 12 (Products & Content). The only price used is the
-   verified Sonnet 5.5 list price ($2 in / $10 out per million tokens);
-   hosting cost in 12.2 is a labelled assumption. */
+   verified Sonnet 5.6 list price ($2 in / $10 out per million tokens);
+   hosting cost in 12.2 is a labeled assumption. */
 (function(){
 var E=window.EASE, VZ=window.VZ;
 
@@ -32,14 +32,14 @@ function v122(price,calls){
   s.text(14,47,"Price","tx b","start");s.bar(100,34,200,26,price/mx,"e");s.text(308,47,"$"+price.toFixed(2),"tx b","start");
   s.text(14,91,"Cost","tx b","start");s.bar(100,78,200,26,cost/mx,"r");s.text(308,91,"$"+cost.toFixed(2),"tx b","start");
   s.box(14,124,372,48,margin>=0?"Margin $"+margin.toFixed(2)+" ("+Math.round(margin/price*100)+"%)":"Loss of $"+(-margin).toFixed(2)+" per user",null,margin>=price*0.6?"e":margin>=0?"g":"r",{rx:8});
-  s.text(200,196,calls+" calls × $"+perCall.toFixed(3)+" (Sonnet 5.5, 2k in / 500 out) + $0.50 hosting","sm");
+  s.text(200,196,calls+" calls × $"+perCall.toFixed(3)+" (Sonnet 5.6, 2k in / 500 out) + $0.50 hosting","sm");
   return s.svg();
 }
 E["12.2"]={
   plain:"<p>A product is only a business if each customer pays more than they cost you. That is called <b>unit economics</b>.</p><p>For an AI product, the cost is mostly API calls, plus hosting. Heavy users can cost far more than light ones.</p><p>Work out cost per user before you build. If the margin is thin, use the cost tricks from Lesson 9.7, or raise the price to match the value.</p>",
   map:[["Cost to make one cupcake","API + hosting cost per user"],["Selling price","Subscription price"],["Selling more at a loss","Growth that makes losses bigger"]],
   breaks:"Every cupcake costs about the same. AI users don't: one heavy user can use many times more tokens than a light one, so model your heaviest users too.",
-  viz:{cap:"Slide the price and how heavily one user uses the product. API cost uses Sonnet 5.5 list prices; the $0.50 hosting figure is an assumption."},
+  viz:{cap:"Slide the price and how heavily one user uses the product. API cost uses Sonnet 5.6 list prices; the $0.50 hosting figure is an assumption."},
   play:{t:"Does one user make money?",inFig:1,build:function(root){
     root.innerHTML='<label class="sm">Price per month: <b id="p122">$10</b></label><input type="range" id="r122a" min="2" max="40" value="10"><label class="sm">Calls per user per month: <b id="c122">300</b></label><input type="range" id="r122b" min="20" max="3000" step="20" value="300"><div id="v122"></div>';
     var a=root.querySelector("#r122a"),b=root.querySelector("#r122b");
@@ -67,13 +67,13 @@ E["12.2"]={
   var s=VZ.scene(400,240,"Three packaged forms of expertise you can sell: skills, plugins and MCP servers");
   var k=[["Skill","your procedure\n(the rule book)","g"],["Plugin","a bundle to install\n(the box)","b"],["MCP server","a tool connection\n(the special dice)","v"]];
   var B=k.map(function(p,i){return s.box(14+i*128,20,116,90,p[0],p[1],p[2])});
-  var buy=s.box(110,170,180,56,"Buyers install it","your judgement, reused","e");
+  var buy=s.box(110,170,180,56,"Buyers install it","your judgment, reused","e");
   B.forEach(function(b){s.link(b,buy)});
   E["12.4"]={
     plain:"<p>You don't have to build a whole app to sell your expertise. You can package it smaller.</p><p>A <b>Skill</b> holds your procedure. A <b>plugin</b> bundles things for easy install. An <b>MCP server</b> connects Claude to a tool or data source.</p><p>You build it once, and many people can install and use it.</p>",
     map:[["The rule book","A Skill"],["The box it all comes in","A plugin"],["The special dice","An MCP server"],["Selling the game to many families","Many buyers installing it"]],
     breaks:"A board game doesn't change after you sell it. Skills and servers depend on tools and APIs that change, so plan for updates and support.",
-    viz:{svg:s.svg(),cap:"Three packages, one idea: encode your judgement once and let it be installed many times."},
+    viz:{svg:s.svg(),cap:"Three packages, one idea: encode your judgment once and let it be installed many times."},
     line:"Package what you know into a Skill, plugin or MCP server and sell it many times."
   };
 })();

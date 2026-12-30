@@ -134,11 +134,11 @@ W["9.6"] = {
  t:"Unit-economics & caching calculator",
  short:"Plug in calls and tokens; see monthly cost and how prompt caching slashes it.",
  guide:"Products live or die on <b>unit economics</b>. Pick a model (rates from Anthropic's pricing page, checked 3 Nov 2026) or enter your own, set your usage, and see monthly cost &#8212; and how <b>prompt caching</b> a large shared prefix changes the math.",
- note:"Cached reads use each model's real multiplier (0.05&#215; on Opus 5.5 and Sonnet 5.5, 0.1&#215; on Haiku 5.5, 0.025&#215; on Fable 5.1). Calls that miss the cache pay the 5-minute write price (1.25&#215;). Months are 30 days. Prices change &#8212; re-check claude.com/pricing before you quote a client.",
+ note:"Cached reads use each model's real multiplier (0.05&#215; on Opus 5.6 and Sonnet 5.6, 0.1&#215; on Haiku 5.5, 0.025&#215; on Fable 5.2). Calls that miss the cache pay the 5-minute write price (1.25&#215;). Months are 30 days. Prices change &#8212; re-check claude.com/pricing before you quote a client.",
  build:function(root){
    var wrap=el("div"); root.appendChild(wrap);
    function num(label,val,id,step){ var row=el("div",{class:"wrow"}); row.appendChild(el("label",null,label)); var inp=el("input",{type:"number",value:val,id:id,min:"0",step:step||"1",style:"width:120px"}); row.appendChild(inp); wrap.appendChild(row); return inp; }
-   var PRESETS={opus55:["Opus 5.5",4,20,0.05],sonnet55:["Sonnet 5.5",2,10,0.05],haiku55:["Haiku 5.5 (prompt \u2264100k)",0.10,0.50,0.1],fable51:["Fable 5.1",10,50,0.025],custom:["Custom",3,15,0.1]};
+   var PRESETS={opus55:["Opus 5.6",4,20,0.05],sonnet55:["Sonnet 5.6",2,10,0.05],haiku55:["Haiku 5.5 (prompt \u2264100k)",0.10,0.50,0.1],fable51:["Fable 5.2",8,40,0.025],custom:["Custom",3,15,0.1]};
    var rowM=el("div",{class:"wrow"}); rowM.appendChild(el("label",null,"Model"));
    var sel=el("select",{id:"c_model"}); Object.keys(PRESETS).forEach(function(k){ var o=el("option",{value:k},PRESETS[k][0]); if(k==="sonnet55")o.setAttribute("selected","selected"); sel.appendChild(o); }); rowM.appendChild(sel); wrap.appendChild(rowM);
    var calls=num("Calls per day","2000","c_calls");

@@ -1,5 +1,5 @@
 /* Viz kit (pass 2, 2026-11-04): a tiny scene builder for mechanism diagrams.
-   Every diagram is plain inline SVG with a viewBox and width:100%, coloured
+   Every diagram is plain inline SVG with a viewBox and width:100%, colored
    only through CSS classes that read the course's CSS variables (styles.css,
    ".vz" rules), so nothing is hard-coded to one theme.
    Usage:  var s=VZ.scene(480,260,"aria label");
@@ -18,7 +18,7 @@ window.VZ = (function(){
   function scene(W,H,label){
     var parts=[],id="m"+(++uid)+Math.floor(Math.random()*1e4);
     var S={W:W,H:H,id:id};
-    /* multi-line text: lines split on \n, centred block around y */
+    /* multi-line text: lines split on \n, centered block around y */
     S.text=function(x,y,str,cls,anchor,o){
       var lines=String(str).split("\n"),lh=(cls&&cls.indexOf("sm")>=0)?15:18;
       var y0=y-(lines.length-1)*lh/2;
@@ -37,7 +37,7 @@ window.VZ = (function(){
       parts.push('</g>');
       return b;
     };
-    /* point where the ray from the box centre toward (tx,ty) leaves the box */
+    /* point where the ray from the box center toward (tx,ty) leaves the box */
     function edge(b,tx,ty,pad){
       var dx=tx-b.cx,dy=ty-b.cy;if(!dx&&!dy)return {x:b.cx,y:b.cy};
       var sx=dx?(b.w/2+pad)/Math.abs(dx):1e9,sy=dy?(b.h/2+pad)/Math.abs(dy):1e9,k=Math.min(sx,sy);
@@ -71,7 +71,7 @@ window.VZ = (function(){
     return S;
   }
   /* boustrophedon flow: steps [{t,s,tone}] in rows of `cols`, row 2 runs right-to-left
-     so every arrow joins neighbours. opts: {cols,w,bh,gap,title,loop:"label"} */
+     so every arrow joins neighbors. opts: {cols,w,bh,gap,title,loop:"label"} */
   function flow(steps,o){
     o=o||{};var cols=o.cols||2,W=o.w||400,gx=o.gap||34,gy=o.gy||40,bh=o.bh||64,m=14,top=o.title?34:14;
     var bw=(W-2*m-(cols-1)*gx)/cols,rows=Math.ceil(steps.length/cols),H=top+rows*bh+(rows-1)*gy+(o.loop?44:14);
@@ -86,7 +86,7 @@ window.VZ = (function(){
       s.label(W/2,y,o.loop,{step:o.stepped?steps.length:null});}
     s.boxes=B;return s;
   }
-  /* cycle: boxes around an ellipse, arrows between neighbours, optional centre */
+  /* cycle: boxes around an ellipse, arrows between neighbors, optional center */
   function cycle(steps,o){
     o=o||{};var W=o.w||400,H=o.h||300,bw=o.bw||128,bh=o.bh||58,cx=W/2,cy=H/2,rx=(W-bw)/2-14,ry=(H-bh)/2-12;
     var s=scene(W,H,o.aria||"cycle"),B=[],n=steps.length;

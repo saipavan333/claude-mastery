@@ -97,7 +97,7 @@ var E=window.EASE, VZ=window.VZ;
   s.link(g,v);
   s.text(200,228,"the money concentrates here, not in generic chat","sm h");
   E["16.6"]={
-    plain:"<p>In 2026 Anthropic released several industry packages, for sales, financial advisers, small businesses and teachers.</p><p>They show where applied AI earns money: not generic chat, but agents already connected to one industry's tools, workflows and rules.</p><p>This lesson shows how to package and sell a vertical agent of your own.</p>",
+    plain:"<p>In 2026 Anthropic released several industry packages, for sales, financial advisors, small businesses and teachers.</p><p>They show where applied AI earns money: not generic chat, but agents already connected to one industry's tools, workflows and rules.</p><p>This lesson shows how to package and sell a vertical agent of your own.</p>",
     map:[["A general doctor","Generic Claude"],["A specialist with the right equipment","A vertical agent"],["The clinic's own instruments","The industry's tools and connectors"]],
     breaks:"A specialist has years of training. A vertical agent is only as expert as the workflows and checks you build in, so test it with real users from that industry.",
     viz:{svg:s.svg(),cap:"The same Claude, wrapped in one industry's tools, workflows and rules."},

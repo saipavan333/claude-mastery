@@ -164,5 +164,39 @@ window.CHEATSHEETS = [
   ["engineering > the AI call","What makes a product is the reliability, economics, and security around the model call."],
   ["momentum over perfection","Ship, get visible, iterate from reality. The first step is the one most people skip."],
   ["never stop learning","The durable edge is continuing to learn and build as the field moves."]
+]},
+{tid:"t15", title:"Track 15 — Money Agents", items:[
+  ["start from the pain","Pick a task someone already pays a person to do every week."],
+  ["draft, don't send","New agents write drafts. Sending is earned after a clean record."],
+  ["inbox agent","Sort, extract the lead, draft the reply, flag the urgent ones. Cheap model sorts, better model writes."],
+  ["content agent","One long piece in, many short pieces out, in the client's own voice from real examples."],
+  ["research agent","Every claim has a link and a date. Keep a list of what was already reported."],
+  ["support agent","Answer only from the company's documents, with the source. Unsure means a person."],
+  ["proof report","A weekly page: done, flagged, hours saved. It keeps the retainer alive."],
+  ["price","A setup fee plus a monthly fee, based on the work replaced and not on tokens."]
+]},
+{tid:"t16", title:"Track 16 — The 2026 Frontier", items:[
+  ["one app","Chat and Cowork share one app. Start talking, then hand over files in the same thread."],
+  ["makers","Docs, Slides, Sheets, Whiteboards and Design are made and edited in the conversation."],
+  ["Projects","Parallel threads, shared memory, a library. Projects can message each other (beta, paid individual plans)."],
+  ["Claude in Chrome","Works in your browser. Treat each page as untrusted and approve anything hard to undo."],
+  ["Skill = folder + SKILL.md","The description decides when it loads. Keep the body short and put detail in other files."],
+  ["Files API","Upload once, then use the file_id in each request."],
+  ["extraction rule","If it isn't on the page, return null. Send low-confidence items to a person."],
+  ["vertical agent","One industry, its tools, its rules. Sell the fit, not the model."]
+]},
+{tid:"t17", title:"Track 17 — Work Like Claude", items:[
+  ["five gates","Scope, evidence, challenge, verify, report."],
+  ["settling lookup","Before acting on a claim, find the one check that would settle it."],
+  ["If I'm wrong, I'd see…","Finish the sentence, then go and look for exactly that."],
+  ["finish line = target + guard","«Under 2 seconds, and the page looks the same.»"],
+  ["four quiet errors","Lost condition, stronger verb, invented cause, natural extra."],
+  ["two permission questions","How hard is it to undo? Who asked for it?"],
+  ["yes, but smaller","Draft only. Read-only. Up to an amount. These people. Until Friday."],
+  ["dial order","Fix missing information, then raise effort, then change model."],
+  ["5.6 rejects","temperature, thinking off, budget_tokens, prefilled replies, forced tools, edited history."],
+  ["trust the JSON only when","stop_reason is end_turn."],
+  ["Shift+Tab","Moves between Claude Code permission modes. The terminal starts in auto."],
+  ["claude plugin test","Runs a mod's tests without a real session."]
 ]}
 ];

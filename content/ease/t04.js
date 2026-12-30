@@ -30,10 +30,10 @@ var E=window.EASE, VZ=window.VZ;
   s.text(200,238,"every chat starts already briefed","sm");
   E["4.2"]={
     plain:"<p>A <b>Project</b> is a workspace for one client, subject or recurring job.</p><p>It has two parts. <b>Instructions</b> tell Claude how to behave in this Project. <b>Knowledge</b> is the files you upload for Claude to use.</p><p>Every new chat inside the Project starts with both, so you stop explaining the same background again and again.</p>",
-    map:[["A labelled binder","A Project"],["The instructions sheet at the front","Project instructions"],["The notes inside","Uploaded knowledge files"],["Opening the binder for a new lesson","Starting a new chat in the Project"]],
+    map:[["A labeled binder","A Project"],["The instructions sheet at the front","Project instructions"],["The notes inside","Uploaded knowledge files"],["Opening the binder for a new lesson","Starting a new chat in the Project"]],
     breaks:"A binder's pages never change on their own. If a fact in your knowledge files goes out of date, every chat keeps using the old one until you replace the file.",
     viz:{svg:s.svg(),cap:"Instructions and knowledge sit at the Project level; every chat inside inherits both."},
-    line:"A Project is a labelled binder, so Claude already knows the background when you open it."
+    line:"A Project is a labeled binder, so Claude already knows the background when you open it."
   };
 })();
 
@@ -66,7 +66,7 @@ function v44(code){
   return s.svg();
 }
 E["4.4"]={
-  plain:"<p>You can give Claude PDFs, images, screenshots and spreadsheets. It reads text and pictures directly, much like a person would.</p><p>For numbers there's a better way. The <b>analysis tool</b> lets Claude write and run real code on your file, so totals and averages are calculated, not guessed.</p><p>The rule: use Claude's eyes for meaning and judgement, and code for counting and maths.</p>",
+  plain:"<p>You can give Claude PDFs, images, screenshots and spreadsheets. It reads text and pictures directly, much like a person would.</p><p>For numbers there's a better way. The <b>analysis tool</b> lets Claude write and run real code on your file, so totals and averages are calculated, not guessed.</p><p>The rule: use Claude's eyes for meaning and judgment, and code for counting and maths.</p>",
   map:[["A classmate reading the timetable photo","Claude reading an image"],["Adding up marks in your head","Reading numbers by eye"],["Using a calculator","The analysis tool running code"]],
   breaks:"A classmate's eyes rarely misread a printed number. Claude can misread a blurry scan or a dense table, so check key numbers it reads from images.",
   viz:{svg:v44(true),cap:"Toggle between eyes and code: for a total over 2,000 rows you want the code path."},
@@ -108,7 +108,7 @@ E["4.4"]={
   E["4.6"]={
     plain:"<p><b>Research mode</b> sends Claude off to search the web and your connected sources by itself, for several minutes.</p><p>It reads many pages, compares them, and comes back with a report where each claim links to its source.</p><p>The better your brief, the better the report. And you still check the important citations yourself.</p>",
     map:[["The librarian","Research mode"],["Going through many books","Searching and reading many sources"],["Sticky notes on each fact","Citations in the report"],["You checking the sticky notes","Auditing the sources"]],
-    breaks:"A librarian only brings real books. A cited link can still be misread or summarised wrongly, so open the sources behind any claim you'll rely on.",
+    breaks:"A librarian only brings real books. A cited link can still be misread or summarized wrongly, so open the sources behind any claim you'll rely on.",
     viz:{svg:s.svg(),cap:"Research mode runs the search-and-read loop for you; the audit at the end is still your job.",
       steps:["You write a brief: the question, what's in scope, and what sources you trust.","Claude runs many searches on its own.","It reads the results and compares what different sources say.","It writes a report with each claim linked to a source, and you check the ones that matter."]},
     line:"Research mode reads many sources for you and shows where each fact came from."

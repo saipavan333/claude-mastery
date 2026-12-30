@@ -1,5 +1,5 @@
 /* Pass 2 — Track 3 (Advanced Prompting). Prefill status (400 on current
-   models) follows the pass-1 verified fix (Opus 5.5 migration guide). */
+   models) follows the pass-1 verified fix (Opus 5.6 migration guide). */
 (function(){
 var E=window.EASE, VZ=window.VZ;
 
@@ -37,8 +37,8 @@ function lc32(bottom){
   return s.svg();
 }
 E["3.2"]={
-  plain:"<p>Claude can read about a million tokens at once, which is roughly several long books.</p><p>Big inputs still need care. Put the documents at the top and your question at the bottom. Wrap each document in a labelled tag. Ask Claude to quote the exact lines it relies on before it answers.</p><p>These habits make it far less likely that a detail on page 300 gets missed or invented.</p>",
-  map:[["The book on the table","Documents placed first"],["Sticky note on top","The question placed last"],["Chapter tabs","Labelled tags like &lt;doc 1&gt;"],["Pointing at the sentence","Quoting before concluding"]],
+  plain:"<p>Claude can read about a million tokens at once, which is roughly several long books.</p><p>Big inputs still need care. Put the documents at the top and your question at the bottom. Wrap each document in a labeled tag. Ask Claude to quote the exact lines it relies on before it answers.</p><p>These habits make it far less likely that a detail on page 300 gets missed or invented.</p>",
+  map:[["The book on the table","Documents placed first"],["Sticky note on top","The question placed last"],["Chapter tabs","Labeled tags like &lt;doc 1&gt;"],["Pointing at the sentence","Quoting before concluding"]],
   breaks:"You can flip back to a page any time. Claude reads everything at once and pays uneven attention, so a buried fact can be missed even though it is technically «in view».",
   viz:{svg:lc32(true),cap:"Same documents, same question; only the order changed. Use the button to compare."},
   play:{t:"Move the question",inFig:1,build:function(root){
@@ -69,7 +69,7 @@ E["3.2"]={
 
 /* ---------- 3.4 ---------- */
 (function(){
-  var s=VZ.scene(400,286,"Three layers of defence against hallucination, from prompt to verification");
+  var s=VZ.scene(400,286,"Three layers of defense against hallucination, from prompt to verification");
   var L=[["Layer 1 · shrink the surface","answer only from the supplied text","b"],["Layer 2 · make doubt speakable","«say I don't know» · cite · confidence","g"],["Layer 3 · verify adversarially","a fresh chat hunts for errors","r"]];
   var B=L.map(function(l,i){return s.box(14,14+i*76,372,60,l[0],l[1],l[2],{step:i});});
   s.link(B[0],B[1],null,{step:1});s.link(B[1],B[2],null,{step:2});
@@ -87,7 +87,7 @@ E["3.2"]={
 /* ---------- 3.5 ---------- */
 (function(){
   var s=VZ.scene(400,238,"A template with slots is filled with values to make a ready prompt");
-  var t=s.box(14,18,200,96,"Template","«Summarise {doc} for\n{audience} in {n} bullets»","g");
+  var t=s.box(14,18,200,96,"Template","«Summarize {doc} for\n{audience} in {n} bullets»","g");
   var v=s.box(14,140,200,80,"This week's values","doc = Q3 report\naudience = board · n = 5","b");
   var p=s.box(250,70,136,90,"Ready prompt",null,"a");
   s.link(t,p,"fill");s.link(v,p);
@@ -115,7 +115,7 @@ function ev36(v){
 E["3.6"]={
   plain:"<p>When you change a prompt, how do you know it got better? Trying it once proves very little.</p><p>An <b>eval</b> is a small, fixed set of real test inputs, each with a note on what a good answer looks like. Run every version of your prompt on the same set and compare.</p><p>Look at each item, not just the total. A higher score can hide things that used to work and now break.</p>",
   map:[["The practice test","The eval set"],["The answer key","Written expectations for each input"],["Checking your study method","Comparing prompt versions on the same set"]],
-  breaks:"A practice test has one right answer per question. Many prompt outputs have several good answers, so a grader (often Claude with a strict rubric) has to judge them. That grader has biases of its own: it tends to favour longer answers, the answer it reads first, and its own style. Check a sample of its grades by hand.",
+  breaks:"A practice test has one right answer per question. Many prompt outputs have several good answers, so a grader (often Claude with a strict rubric) has to judge them. That grader has biases of its own: it tends to favor longer answers, the answer it reads first, and its own style. Check a sample of its grades by hand.",
   viz:{svg:ev36("v1"),cap:"One square per test input. Switch versions: the total goes up, but look at which squares turned red. (The pass/fail pattern is an illustration.)"},
   play:{t:"Compare two prompt versions",inFig:1,build:function(root){
     var v="v2";root.innerHTML='<button class="wbtn" id="b36">Show v1</button><div id="v36"></div><div class="vpout" id="o36"></div>';
@@ -132,7 +132,7 @@ E["3.6"]={
     {t:"Reasoning",s:"wrong logic? think, chain",tone:"v"},{t:"Truth",s:"invented? ground, cite",tone:"r"},{t:"Iteration",s:"close? feedback, template",tone:"g"}
   ],{w:400,bh:46,gy:10,kw:220,cw:120,aria:"Five families of prompt patterns, chosen by what went wrong"});
   E["3.7"]={
-    plain:"<p>This lesson collects 25 prompts that work, grouped into five families: clarity, structure, reasoning, truth and iteration.</p><p>You don't memorise them. When an answer disappoints, ask what went wrong, open the matching family, and copy the pattern.</p>",
+    plain:"<p>This lesson collects 25 prompts that work, grouped into five families: clarity, structure, reasoning, truth and iteration.</p><p>You don't memorize them. When an answer disappoints, ask what went wrong, open the matching family, and copy the pattern.</p>",
     map:[["The recipe book","The pattern library"],["The page for dal","One named pattern"],["Sections: starters, mains, sweets","The five families"]],
     breaks:"A recipe gives the same dish every time. A prompt pattern still needs your details filled in, and results vary with the task.",
     viz:{svg:s.svg(),cap:"Pick the family by the symptom, then raid that page of the library."},

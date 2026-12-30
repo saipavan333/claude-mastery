@@ -6,11 +6,11 @@ var E=window.EASE, VZ=window.VZ;
 (function(){
   var s=VZ.scene(400,256,"Personal automation suite: four automations, one Skill and one schedule");
   var sch=s.box(14,14,170,50,"Scheduled task","Monday 08:00","b"),sk=s.box(216,14,170,50,"Your Skill","house rules","v");
-  var A=[["Inbox triage","g"],["Weekly report","a"],["File organiser","t"],["Research digest","e"]].map(function(p,i){return s.box(14+(i%2)*202,96+Math.floor(i/2)*62,170,48,p[0],null,p[1])});
+  var A=[["Inbox triage","g"],["Weekly report","a"],["File organizer","t"],["Research digest","e"]].map(function(p,i){return s.box(14+(i%2)*202,96+Math.floor(i/2)*62,170,48,p[0],null,p[1])});
   s.link(sch,A[1]);s.link(sk,A[0],null,{dash:1});s.link(sk,A[3],null,{dash:1});
   s.box(14,226,372,26,"Each one leaves a receipt you can check",null,"n",{rx:8});
   E["14.1"]={
-    plain:"<p>This first capstone is a set of small automations for your own life or work.</p><p>You build four: sorting your inbox, a weekly report, a file organiser and a research digest. You also write one Skill with your rules, and put one task on a schedule.</p><p>Together they prove you can make Claude do real work on its own, not just answer questions.</p>",
+    plain:"<p>This first capstone is a set of small automations for your own life or work.</p><p>You build four: sorting your inbox, a weekly report, a file organizer and a research digest. You also write one Skill with your rules, and put one task on a schedule.</p><p>Together they prove you can make Claude do real work on its own, not just answer questions.</p>",
     map:[["A household of small helpers","Four automations"],["The house rule sheet on the fridge","Your Skill"],["The Monday alarm","The scheduled task"]],
     breaks:"Household helpers notice when something's off. Your automations only notice what you tell them to check, so each needs a receipt you read.",
     viz:{svg:s.svg(),cap:"The schedule triggers the report; the Skill's rules shape the others (dashed)."},

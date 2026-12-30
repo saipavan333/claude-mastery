@@ -15,7 +15,7 @@ var E=window.EASE, VZ=window.VZ;
     plain:"<p><b>Claude in Chrome</b> is a browser extension. Claude can see the web page you're on, click, type and fill in forms.</p><p>It's great for boring web chores, like copying details from many pages or filling the same form again and again.</p><p>Websites can contain hidden text that tries to trick it. So keep it away from sensitive sites, and always confirm before it pays, sends or deletes anything.</p>",
     map:[["The careful older cousin","Claude in Chrome"],["Sitting next to them","You watching the session"],["Stopping them before «Pay»","Confirming irreversible steps yourself"]],
     breaks:"Your cousin won't obey a sign on the website saying «ignore your instructions». Claude can be fooled by text like that on a page, which is why you stay in charge of risky clicks.",
-    viz:{svg:s.svg(),cap:"Claude works the page in a loop of read, decide, act, check. The centre is your rule for anything that can't be undone.",
+    viz:{svg:s.svg(),cap:"Claude works the page in a loop of read, decide, act, check. The center is your rule for anything that can't be undone.",
       steps:["Claude reads what's on the page right now.","It decides the next small step: a click, some typing, a scroll.","It does the step in your browser.","It looks at the new page and goes round again. Before paying, sending or deleting, you confirm."]},
     line:"Claude in Chrome can click and type on websites for you, but you approve anything that can't be undone."
   };
@@ -41,14 +41,14 @@ var E=window.EASE, VZ=window.VZ;
 
 /* ---------- 6.3 ---------- */
 (function(){
-  var s=VZ.scene(400,236,"Claude in a shared channel summarises a thread and drafts a reply, visible to the team");
+  var s=VZ.scene(400,236,"Claude in a shared channel summarizes a thread and drafts a reply, visible to the team");
   ["Asha: deadline moved?","Ben: client wants v2","Chen: who owns QA?","… 40 more messages"].forEach(function(t,i){s.box(14,16+i*40,176,32,t,null,i===3?"n":"b",{rx:8})});
-  var c=s.box(214,16,172,56,"@Claude","summarise + draft","a");
+  var c=s.box(214,16,172,56,"@Claude","summarize + draft","a");
   var o=s.box(214,96,172,70,"Summary +\ndrafted reply","seen by the team","e");
   s.path("M192 80 H210",{});s.link(c,o);
   s.text(200,206,"shared room = team rules on what to ask and share","sm");
   E["6.3"]={
-    plain:"<p>Claude can join your team's tools, like Slack and Microsoft 365. There it can summarise a long thread, draft a reply, or answer from your team's documents.</p><p>The difference from private chat is that others can see it. So agree as a team what's fine to ask Claude, and what should stay private.</p>",
+    plain:"<p>Claude can join your team's tools, like Slack and Microsoft 365. There it can summarize a long thread, draft a reply, or answer from your team's documents.</p><p>The difference from private chat is that others can see it. So agree as a team what's fine to ask Claude, and what should stay private.</p>",
     map:[["The helper sitting in the class group chat","Claude in Slack or Teams"],["Catching you up on 50 messages","A thread summary"],["The shared notebook","Team documents it can read"]],
     breaks:"A classmate knows which jokes not to repeat to the teacher. Claude follows permissions, not social sense, so the team's norms have to say what's off limits.",
     viz:{svg:s.svg(),cap:"Mention Claude in the thread and its summary or draft lands where everyone can see it."},

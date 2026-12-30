@@ -9,6 +9,35 @@ The format loosely follows [Keep a Changelog](https://keepachangelog.com/).
 
 ---
 
+## 2026-12-30
+
+### Added
+- **Track 17: Work Like Claude** (7 lessons): the five gates, defining done, verification, delegating to agents,
+  choosing model and effort by test, upgrading to the 5.6 models, and building a tested Claude Code mod.
+- **The Dojo** (`#dojo`, `content/dojo.js`): six scored drills. The API preflight drill is a working request checker.
+- **The Live Lab** (`#live`, `content/livelab.js`): seven real API experiments with the learner's own key (memory only).
+- Cheat sheets for tracks 15, 16 and 17. 13 glossary terms, 5 interview questions.
+- `tools/test_dojo.js`, run by `npm run verify`.
+
+### Fixed (checked 2026-12-30 against Anthropic's own pages)
+- **Models:** Opus 5.6, Sonnet 5.6 and Fable 5.2 replace 5.5 / 5.1. Fable is now $8 / $40, so the top-to-bottom price
+  spread is about 80x, not 100x. Sonnet's default effort is now medium. Thinking can't be disabled on Sonnet 5.6.
+- **Structured outputs (9.5):** new stop reason `schema_enforcement_failed`; samples now accept only `end_turn`.
+- **max_tokens (9.1, 9.3, 9.5, 16.5):** thinking counts toward the limit, so sample limits of 400 to 800 were raised.
+- **Tool use (9.4):** forced `tool_choice` is a 400 on the 5.6 models; use strict tools with auto.
+- **Claude Code (7.2 to 7.4):** the terminal starts in auto mode; all six permission modes listed; custom commands are
+  now skills; checkpoints don't track shell-only changes; `/code-review`, `/btw`, `/goal` added.
+- **9.7 practice:** cost arithmetic redone with current prices.
+- **App (16.1, facts):** Sheets, Whiteboards and Motion are generally available; the separate Design site closed;
+  Claude Duet left preview; Dispatch retired.
+- Spelling is now American English throughout. Two small-phone overflows (7.7, 8.4) and the breadcrumb hidden behind
+  the menu button are fixed.
+
+### Not verified this round
+- No page listed Claude app changes dated 5 November to 2 December 2026, so something from those weeks may be missing.
+- Facts still stamped 2026-11-03 or earlier on the Current facts page were not rechecked. The same goes for the job-market
+  and certification lessons (tracks 11 to 13).
+
 ## 2026-11-03
 
 ### Fixed (wrong facts, checked 2026-11-03 against Anthropic's own pages)

@@ -30,7 +30,7 @@ var E=window.EASE, VZ=window.VZ;
   E["13.2"]={
     plain:"<p>Anthropic offers a ladder of Claude certifications, from foundation level up to professional.</p><p>A certificate is a useful signal and a good study goal. But it only proves you passed a test.</p><p>Employers still want to see real work. So treat certificates as an extra on top of a portfolio, never as a replacement for one.</p>",
     map:[["The swimming certificate","A Claude certification"],["The coach watching you swim","An employer looking at your projects"],["Getting into the pool","Getting past screening"]],
-    breaks:"A swimming test checks the same skill a coach wants. Exams check knowledge; jobs need judgement on messy, real problems, which only a portfolio shows.",
+    breaks:"A swimming test checks the same skill a coach wants. Exams check knowledge; jobs need judgment on messy, real problems, which only a portfolio shows.",
     viz:{svg:s.svg(),cap:"The solid arrows show what each one is good for. The dashed line is a weak link."},
     line:"A certificate gets you noticed, but your real projects get you hired."
   };
@@ -59,7 +59,7 @@ var E=window.EASE, VZ=window.VZ;
   var s=VZ.cycle([
     {t:"Research",s:"company + role",tone:"b"},
     {t:"Tailor",s:"CV + letter, your voice",tone:"a"},
-    {t:"Practise",s:"mock interviews",tone:"v"},
+    {t:"practice",s:"mock interviews",tone:"v"},
     {t:"Track",s:"pipeline, follow-ups",tone:"g"}
   ],{w:400,h:290,bw:150,bh:62,stepped:true,center:"Claude helps,\nyou decide",aria:"A job search run with Claude"});
   E["13.4"]={
@@ -67,24 +67,24 @@ var E=window.EASE, VZ=window.VZ;
     map:[["A study partner","Claude"],["Quizzing you","Mock interviews"],["Spotting weak answers","Feedback on your CV and answers"],["You writing the final answer","Your own voice and facts"]],
     breaks:"A study partner knows you. Claude may invent achievements that sound good, so never send anything about yourself you haven't checked.",
     viz:{svg:s.svg(),cap:"A four-step loop for every application.",
-      steps:["Research the company and the role.","Tailor your CV and letter, in your own voice.","Practise the interview with Claude asking hard questions.","Track every application and follow up."]},
-    line:"Let Claude help you research, tailor and practise, but keep every word true and yours."
+      steps:["Research the company and the role.","Tailor your CV and letter, in your own voice.","practice the interview with Claude asking hard questions.","Track every application and follow up."]},
+    line:"Let Claude help you research, tailor and practice, but keep every word true and yours."
   };
 })();
 
 /* ---------- 13.5 ---------- */
 (function(){
-  var s=VZ.scene(400,236,"Interviews reward demonstrated work and explained judgement");
+  var s=VZ.scene(400,236,"Interviews reward demonstrated work and explained judgment");
   var q=s.box(14,20,150,56,"«Why did you\ndo it this way?»",null,"b");
   var a=s.box(214,20,172,56,"Your real project","show, don't claim","e");
   s.link(q,a);
   [["Reliability","how you tested it"],["Security","what could break"],["Economics","what it costs to run"]].forEach(function(p,i){s.box(14+i*128,112,116,62,p[0],p[1],["g","r","v"][i])});
-  s.text(200,206,"the judgement theory-only candidates can't show","sm h");
+  s.text(200,206,"the judgment theory-only candidates can't show","sm h");
   E["13.5"]={
     plain:"<p>In an AI interview, claiming skill isn't enough. Show it, by walking through a real project.</p><p>The best answers explain your choices: how you tested it, what could go wrong and how you guarded against that, and what it costs to run.</p><p>Prepare with Claude, but answer as yourself.</p>",
     map:[["The viva","The interview"],["«Why did you do it this way?»","Questions about your design choices"],["The student who built it","The candidate with a real project"]],
     breaks:"A viva examiner knows the syllabus. Interviewers vary a lot, so ask what matters to them and connect your answers to it.",
-    viz:{svg:s.svg(),cap:"The question leads to your real project; the three boxes are the judgement that wins the offer."},
+    viz:{svg:s.svg(),cap:"The question leads to your real project; the three boxes are the judgment that wins the offer."},
     line:"Win interviews by showing a real project and explaining why you built it that way."
   };
 })();

@@ -28,6 +28,7 @@ try { vm.runInContext(fs.readFileSync(path.join(ROOT, 'content', 'showcase.js'),
 try { vm.runInContext(fs.readFileSync(path.join(ROOT, 'content', 'analogies.js'), 'utf8'), ctx); } catch (e) {}
 // pass 2: plain openings, everyday-picture maps and one-line recaps (content/ease/tNN.js)
 try { vm.runInContext(fs.readFileSync(path.join(ROOT, 'content', 'viz-kit.js'), 'utf8'), ctx);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'content', 'dojo.js'), 'utf8'), ctx); ctx.DOJO = ctx.window.DOJO; // Track 17 openings use its drills
   for (const f of fs.readdirSync(path.join(ROOT, 'content', 'ease')).filter(f => /^t\d+\.js$/.test(f)).sort())
     vm.runInContext(fs.readFileSync(path.join(ROOT, 'content', 'ease', f), 'utf8'), ctx); } catch (e) { console.error('ease load failed:', e.message); }
 

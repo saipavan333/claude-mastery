@@ -64,9 +64,9 @@ E["2.1"]={
   E["2.3"]={
     plain:"<p>Describing what you want is hard, but showing it is easy. If you give Claude one to five examples of «this input gives this output», it copies the pattern.</p><p>This works because Claude is a pattern-continuing machine. An example <i>is</i> a pattern.</p><p>Vary what the examples say, but keep their shape the same. Leave examples out when you want fresh, original ideas, because Claude will copy them too closely.</p>",
     map:[["The teacher's finished drawing","Your example output"],["Everyone's work looking closer to it","Claude matching format and tone"],["Copying the drawing too closely","Examples leaking into creative work"]],
-    breaks:"Students know the example is only a guide. Claude may copy small quirks, like the length or a favourite word, so pick examples you'd be happy to see repeated.",
+    breaks:"Students know the example is only a guide. Claude may copy small quirks, like the length or a favorite word, so pick examples you'd be happy to see repeated.",
     viz:{svg:s.svg(),cap:"Pairs of examples become a pattern; a new input comes out in the same shape.",
-      steps:["You show the first example: an input and the output you want.","A second example with different content but the same shape.","Claude picks up the pattern: structure, tone and judgement.","For a new input, it continues the pattern and answers in the same shape."]},
+      steps:["You show the first example: an input and the output you want.","A second example with different content but the same shape.","Claude picks up the pattern: structure, tone and judgment.","For a new input, it continues the pattern and answers in the same shape."]},
     line:"Show Claude one good example and it will copy the pattern."
   };
 })();
@@ -82,7 +82,7 @@ E["2.1"]={
   s.link(r2,p,"parse");
   E["2.4"]={
     plain:"<p>You can tell Claude exactly what shape the answer should take: a table, three bullets, 150 words, or a set of headed sections.</p><p><b>XML tags</b> help with this. They are labels in angle brackets, like <code>&lt;contract&gt;</code> … <code>&lt;/contract&gt;</code>. In your prompt they fence off each part, so Claude never mixes up your instructions with the document. In the answer they label each part, so you or your code can find it.</p>",
-    map:[["A form with boxes","An output format"],["«Name: ___»","A labelled section like &lt;summary&gt;"],["A blank page","No format given"]],
+    map:[["A form with boxes","An output format"],["«Name: ___»","A labeled section like &lt;summary&gt;"],["A blank page","No format given"]],
     breaks:"A paper form stops you writing outside the box. Tags only ask; Claude almost always follows them, but if the shape must be exact for code, use structured outputs (Lesson 9.5).",
     viz:{svg:s.svg(),cap:"Tags fence the inputs on the left and label the outputs on the right, so a person or a program can pick out each part."},
     line:"Draw the boxes you want filled, and Claude fills them."
@@ -103,11 +103,11 @@ function think25(k){
 E["2.5"]={
   plain:"<p>Some questions need working out, like a maths problem with several steps. Claude does better on those if it «thinks» before it answers.</p><p>On today's models this is built in and called <b>adaptive thinking</b>: Claude decides how much to think for each question. You steer it with an <b>effort</b> setting, from low to max.</p><p>More effort means better answers on hard problems, but slower and more costly ones. For easy questions, low effort is fine.</p>",
   map:[["Rough paper in a maths test","Thinking tokens Claude writes before its answer"],["Deciding how much working to show","Adaptive thinking"],["The teacher saying «take your time on this one»","The effort setting"]],
-  breaks:"You can always skip rough paper for 2 + 3. On Opus 5.5 and Fable 5.1 thinking can't be switched off; you only steer how hard Claude tries.",
+  breaks:"You can always skip rough paper for 2 + 3. On Opus 5.6, Sonnet 5.6 and Fable 5.2 thinking can't be switched off; you only steer how hard Claude tries.",
   viz:{cap:"Before answering, Claude can write private working (thinking). The effort setting steers how much. Drag the slider to see the trade."},
   play:{t:"Turn the effort dial",inFig:1,build:function(root){
     root.innerHTML='<label class="sm">Effort: <b id="l25">medium</b></label><input type="range" id="r25" min="0" max="4" step="1" value="1"><div id="v25"></div><div class="vpout" id="o25"></div>';
-    var r=root.querySelector("#r25"),txt=["Quick and cheap. Good for lookups, rewrites and classification.","A balanced middle. It is the default on Opus 5.5 and Haiku 5.5.","More careful work on multi-step problems. It is the default on Sonnet 5.5 and Fable 5.1.","Very thorough. Worth it for hard reasoning where a mistake is expensive.","The most thinking the model will do. Slowest and costliest; save it for the hardest problems."];
+    var r=root.querySelector("#r25"),txt=["Quick and cheap. Good for lookups, rewrites and classification.","A balanced middle. It is the default on Opus 5.6, Sonnet 5.6 and Haiku 5.5.","More careful work on multi-step problems. It is the default on Sonnet 5.6 and Fable 5.2.","Very thorough. Worth it for hard reasoning where a mistake is expensive.","The most thinking the model will do. Slowest and costliest; save it for the hardest problems."];
     function draw(){var k=+r.value;root.querySelector("#l25").textContent=LV[k];root.querySelector("#v25").innerHTML=think25(k);
       root.querySelector("#o25").innerHTML="<b>"+LV[k]+":</b> "+txt[k]+" Thinking tokens are billed as output, so more thinking costs more.";}
     r.addEventListener("input",draw);draw();}},
@@ -136,10 +136,10 @@ E["2.5"]={
     {t:"Judge it",s:"what's right, wrong?",tone:"g"},
     {t:"Feedback",s:"keep X · change Y\nbecause Z",tone:"a"},
     {t:"Redraft",s:"one change at a time",tone:"t"}
-  ],{w:400,h:290,bw:142,bh:62,stepped:true,center:"chat getting\nmuddled? summarise\nand restart",aria:"The iteration loop: draft, judge, feedback, redraft"});
+  ],{w:400,h:290,bw:142,bh:62,stepped:true,center:"chat getting\nmuddled? summarize\nand restart",aria:"The iteration loop: draft, judge, feedback, redraft"});
   E["2.7"]={
     plain:"<p>Your first prompt rarely gives the perfect answer, and that's normal. The skill is fixing it fast.</p><p>Tell Claude exactly what to keep, what to change and why. Change one thing at a time so you know what worked.</p><p>If a long chat gets muddled, don't keep patching it. Ask for a summary, start a fresh chat, and paste the summary in.</p>",
-    map:[["First sketch","Claude's first draft"],["«Bigger sun, darker trees»","Specific feedback: keep, change, because"],["Redrawing","Asking for a revision"],["Starting on clean paper","Summarise and open a new chat"]],
+    map:[["First sketch","Claude's first draft"],["«Bigger sun, darker trees»","Specific feedback: keep, change, because"],["Redrawing","Asking for a revision"],["Starting on clean paper","Summarize and open a new chat"]],
     breaks:"Paper doesn't get worse the more you erase. A chat does: after many rounds of corrections it carries old, wrong drafts around, so a fresh start often beats a tenth fix.",
     viz:{svg:s.svg(),cap:"Iteration is a loop. Each lap should change one thing for a stated reason.",
       steps:["Claude gives a first draft. Treat it as an opening bid.","Look at it: which parts are right and which are off?","Give precise feedback: keep this, change that, because of this reason.","Claude redrafts. Go round again until it's right, or restart if the chat is muddled."]},

@@ -48,14 +48,14 @@ E["5.2"]={
 
 /* ---------- 5.3 ---------- */
 (function(){
-  var s=VZ.scene(400,266,"Three folder-scale patterns: extract, transform, organise");
-  [["EXTRACT","500 receipts","one table","b","g"],["TRANSFORM","every file","new format","t","v"],["ORGANISE","messy folder","named system","a","e"]].forEach(function(p,i){
+  var s=VZ.scene(400,266,"Three folder-scale patterns: extract, transform, organize");
+  [["EXTRACT","500 receipts","one table","b","g"],["TRANSFORM","every file","new format","t","v"],["ORGANizE","messy folder","named system","a","e"]].forEach(function(p,i){
     var y=18+i*80;s.text(14,y+8,p[0],"sm h","start");
     var a=s.box(14,y+18,150,48,p[1],null,p[3]),b=s.box(236,y+18,150,48,p[2],null,p[4]);s.link(a,b,"Cowork");});
   s.text(200,258,"each run: a contract, a quarantine for odd files, a receipt","sm");
   E["5.3"]={
-    plain:"<p>Most useful Cowork jobs are one of three kinds.</p><p><b>Extract</b>: pull the same facts out of many files into one table, like amounts from 500 receipts. <b>Transform</b>: turn every file into a new format. <b>Organise</b>: sort a messy folder into a clear system.</p><p>For each one, say exactly what you want, put odd files aside instead of guessing, and ask for a report of what it did.</p>",
-    map:[["The messy drawer of receipts","A folder of files"],["Sorting into monthly envelopes","Organise"],["The list of totals","Extract into one table"],["A «can't read this one» pile","The quarantine folder"],["Checking a few at random","Spot-checking the receipt"]],
+    plain:"<p>Most useful Cowork jobs are one of three kinds.</p><p><b>Extract</b>: pull the same facts out of many files into one table, like amounts from 500 receipts. <b>Transform</b>: turn every file into a new format. <b>Organize</b>: sort a messy folder into a clear system.</p><p>For each one, say exactly what you want, put odd files aside instead of guessing, and ask for a report of what it did.</p>",
+    map:[["The messy drawer of receipts","A folder of files"],["Sorting into monthly envelopes","Organize"],["The list of totals","Extract into one table"],["A «can't read this one» pile","The quarantine folder"],["Checking a few at random","Spot-checking the receipt"]],
     breaks:"You'd notice a smudged receipt. Cowork might read a smudged number wrongly and carry on, which is why the quarantine and random spot checks matter.",
     viz:{svg:s.svg(),cap:"Three shapes cover most file work. The footer is the safety habit for all three."},
     line:"Cowork can pull facts out, change formats, or tidy folders, and you spot-check its work."
@@ -100,7 +100,7 @@ function v56(n){
   return VZ.fan({t:"Lead agent",s:"splits the job",tone:"a"},kids,{w:400,h:300,bh:Math.min(48,(300-28-(n-1)*12)/n),gy:12,kw:120,cw:100,merge:{t:"Lead merges",s:"one result",tone:"g"},aria:"A lead agent fans a job out to sub-agents and merges the results"}).svg();
 }
 E["5.6"]={
-  plain:"<p>As you use Cowork more, organise it. A <b>Project</b> gives a stream of work its own files and standing instructions. Written house rules save you repeating yourself.</p><p>For big jobs, Cowork can use <b>sub-agents</b>. These are helpers that each take one part of the job, work separately, and hand back results. The main agent then joins them together.</p>",
+  plain:"<p>As you use Cowork more, organize it. A <b>Project</b> gives a stream of work its own files and standing instructions. Written house rules save you repeating yourself.</p><p>For big jobs, Cowork can use <b>sub-agents</b>. These are helpers that each take one part of the job, work separately, and hand back results. The main agent then joins them together.</p>",
   map:[["The group project","A big Cowork task"],["The kid who hands out roles","The lead agent"],["Each teammate with one job","A sub-agent"],["Putting the poster together","The lead merging results"]],
   breaks:"Teammates chat while they work. Sub-agents usually don't see each other's work, so split the job into parts that don't depend on each other.",
   viz:{cap:"Slide the number of sub-agents. Each works on its own part with a fresh, focused context; the lead joins the pieces."},

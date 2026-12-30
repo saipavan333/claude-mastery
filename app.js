@@ -45,6 +45,7 @@ function verifiedBadge(dateStr){
   var t=stale?"These facts are past their review window — open Current facts to re-check against Anthropic's pages":"Checked against Anthropic's official pages on "+d;
   return '<a class="vbadge'+(stale?" stale":"")+'" href="#current" title="'+esc(t)+'">'+(stale?"⚠ Review due · ":"✓ Verified · ")+esc(d)+'</a>';
 }
+function monthOf(d){var m=String(d).match(/^(\d{4})-(\d{2})/);return m?["January","February","March","April","May","June","July","August","September","October","November","December"][+m[2]-1]+" "+m[1]:"2026"}
 function streak(){var days=LSget("days",[]);if(!days.length)return 0;var set={},i;days.forEach(function(d){set[d]=1});
   var n=0,cur=new Date();if(!set[todayStr()]){cur.setDate(cur.getDate()-1)}
   for(i=0;i<3650;i++){var k=cur.getFullYear()+"-"+String(cur.getMonth()+1).padStart(2,"0")+"-"+String(cur.getDate()).padStart(2,"0");
@@ -60,12 +61,14 @@ function renderSide(){
      '<a class="chip" href="#home">⌂ Home</a>'+
      '<a class="chip" href="#start">▶ Start here</a>'+
      '<a class="chip" href="#spine">⭐ Essentials</a>'+
+     '<a class="chip hot" href="#dojo">🥋 Dojo</a>'+
+     '<a class="chip hot" href="#live">⚡ Live Lab</a>'+
      '<a class="chip" href="#labs">🔬 Labs</a>'+
      '<a class="chip" href="#progress">📈 Progress</a>'+
      '<a class="chip" href="#current">🛡️ Current facts</a>'+
      '<a class="chip" href="#showcase">🏆 Showcase</a>'+
      '<a class="chip" href="#glossary">📖 Glossary</a>'+
-     '<a class="chip" href="#cheats">⚡ Cheat sheets</a>'+
+     '<a class="chip" href="#cheats">🗒️ Cheat sheets</a>'+
      '<a class="chip" href="#interview">🎤 Interview</a>'+
      '<a class="chip" href="#cards">🃏 Review'+(dueN?' <span class="due-b">'+dueN+'</span>':'')+'</a></div>';
   var curPhase="";
@@ -102,7 +105,7 @@ function emberLoom(canvas){
 
   function makeSprite(col){
     /* Bake the ORIGINAL glow once: a small disc with shadowBlur — the exact soft, premium
-       bloom the old hero had — but the costly blur now runs 6× total (once per colour),
+       bloom the old hero had — but the costly blur now runs 6× total (once per color),
        never 150× per frame. Runtime just blits this sprite. */
     var s=96,oc=document.createElement("canvas");oc.width=oc.height=s;
     var o=oc.getContext("2d");o.translate(s/2,s/2);
@@ -144,7 +147,7 @@ function emberLoom(canvas){
       for(var x=0;x<=W;x+=16*dpr){var y=yOf(th,x,t);x===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}
       ctx.strokeStyle=th.col;ctx.globalAlpha=0.05+0.02*Math.sin(t+ii);ctx.lineWidth=1*dpr;ctx.stroke();
     }
-    // travelling embers — blit a cached glow sprite, no per-particle blur
+    // traveling embers — blit a cached glow sprite, no per-particle blur
     for(var i=0;i<parts.length;i++){
       var p=parts[i],pt=threads[p.th];
       p.x+=p.v*step*FLOW;if(p.x>W+20){p.x=-10;p.th=(p.th+1)%threads.length;pt=threads[p.th]}
@@ -210,27 +213,28 @@ function reveal(root){
 }
 
 /* ---------- HOME ---------- */
-function widgetCount(){var c=0;Object.keys(WIDGETS).forEach(function(k){c++});return c}
+function widgetCount(){var E=window.EASE||{};return Object.keys(WIDGETS).length+Object.keys(E).filter(function(k){return E[k].play}).length}
 function renderHome(){
   if(heroStop){heroStop();heroStop=null}
   var v=$("#view");
   var h='<section id="hero"><canvas id="loom" aria-hidden="true"></canvas><div class="hero-in">'+
-    '<span class="kicker">Verified against official docs · October 2026</span>'+
+    '<span class="kicker">Verified against official docs · '+monthOf(factReviewed())+'</span>'+
     '<h1>Master <span class="gx">Claude</span>.<br>Then get paid for it.</h1>'+
     '<p class="sub">The complete operator’s course: how Claude works, prompting craft, the app, Cowork, Claude Code, MCP, the API, agents — and three full tracks on turning the skill into income. Plain English. Interactive labs. Real 2026 numbers.</p>'+
     '<div class="hero-cta">'+(hasProgress()?
        '<a class="btn pri" href="#lesson/'+resumeTarget()+'">Continue: '+resumeTarget()+' →</a><a class="btn ghost" href="#start">Start over</a>':
        '<a class="btn pri" href="#lesson/'+(FLAT[0]&&FLAT[0].id)+'">Start Lesson 1 →</a>')+
-    '<a class="btn ghost" href="#labs">🔬 Play with the labs</a>'+
+    '<a class="btn ghost" href="#dojo">🥋 Practice in the Dojo</a>'+
     '<a class="btn ghost" href="#track/t11">💼 The money tracks</a>'+
     (function(){var n=srsDueCount();return n?'<a class="btn ghost due" href="#cards">🃏 '+n+' due to review</a>':''})()+'</div>'+
     '<div class="stats"><div class="stat"><b>'+FLAT.length+'</b><span>Lessons</span></div>'+
     '<div class="stat"><b>'+TRACKS.length+'</b><span>Tracks</span></div>'+
-    '<div class="stat"><b>'+widgetCount()+'</b><span>Interactive labs</span></div>'+
+    '<div class="stat"><b>'+widgetCount()+'</b><span>Interactives</span></div>'+
     '<div class="stat"><b>'+INTERVIEW.length+'</b><span>Interview Qs</span></div>'+
     '<div class="stat"><b>'+GLOSSARY.length+'</b><span>Glossary terms</span></div></div>'+
     '</div></section>';
   h+=spineBanner();
+  h+='<div class="wide home-sec dj-home rv"><div class="dj-home-in"><div><h2>Reading makes you informed. Practice makes you good.</h2><p>Two places in this course where you do the work: six drills that put you in the expert\'s chair, and a lab that runs real Claude requests from this page.</p><div class="dj-row"><a class="btn pri" href="#dojo">Enter the Dojo</a><a class="btn ghost" href="#live">Open the Live Lab</a></div></div>'+loomSVG()+'</div></div>';
   h+='<div class="wide home-sec"><h2>The road, phase by phase</h2>'+
      '<p class="lead">Five phases, each standing on the one before it. Foundations give you the mental model; the craft makes you dangerous; power-user and builder phases give you the tools; the operator phase turns it all into income.</p>';
   (window.COURSE.phases||[]).forEach(function(p,pi){
@@ -376,7 +380,7 @@ function coachBlock(L,meta){
     "3) Give me the single most important improvement, with a concrete example of it.\n"+
     "4) Tell me whether to revise and try again, or move on.\n\n"+
     "MY ATTEMPT:\n<paste your work here>";
-  var hint="I'm practising this skill: \""+skill+"\".\nThe goal: "+goal+"\n\n"+
+  var hint="I'm practicing this skill: \""+skill+"\".\nThe goal: "+goal+"\n\n"+
     "I'm stuck. Don't give me the answer. Ask me 2-3 guiding questions that help me work out the next step myself, then wait for my reply.";
   return '<div class="coach rv"><div class="ch"><b>🎓 Get it graded</b><span class="ctag">TURN IT INTO PRACTICE</span></div>'+
     '<div class="cbody"><p class="cguide">Do the lab in '+where+', then paste your result back into Claude with the first prompt for <b>graded feedback</b> — revise and repeat until you score high. Stuck? The second prompt coaches you unstuck without spoilers. <em>Learning Claude by using Claude to coach you.</em></p>'+
@@ -653,6 +657,35 @@ function renderLabs(){
   v.innerHTML=h;reveal(v);
 }
 
+/* ---------- DOJO: practice drills (content/dojo.js) ---------- */
+/* six threads, one per drill: dim when untouched, bright as your best score rises */
+function loomSVG(){
+  var b=DOJO.best(),C=["#ff8a54","#ffb454","#ffd24d","#4fd6b5","#6aa8ff","#b79cff"],h='<svg class="dj-loom" viewBox="0 0 360 200" role="img" aria-label="Your practice threads: '+Object.keys(b).length+' of '+DOJO.drills.length+' drills finished">';
+  DOJO.drills.forEach(function(d,i){var y=28+i*29,p=b[d.id]?b[d.id].s/b[d.id].m:0,a=16+(i%3)*5,s=i%2?-1:1;
+    var path="M10 "+y+" C 70 "+(y-a*s)+", 120 "+(y+a*s)+", 180 "+y+" S 290 "+(y-a*s)+", 350 "+y;
+    h+='<path d="'+path+'" class="th" stroke="'+C[i]+'"/>'+(p?'<path d="'+path+'" class="lit" pathLength="100" stroke="'+C[i]+'" stroke-dasharray="'+Math.round(p*100)+' 100"/>':'')+'<circle cx="10" cy="'+y+'" r="4" fill="'+C[i]+'"/>'});
+  return h+'</svg>'}
+function renderDojo(id){
+  var v=$("#view"),b=DOJO.best(),DR=DOJO.drills,d=id&&DR.find(function(x){return x.id===id});
+  if(d){
+    var i=DR.indexOf(d),nx=DR[(i+1)%DR.length];
+    v.innerHTML='<div class="wrap"><div class="crumb"><a href="#home">Home</a> › <a href="#dojo">Dojo</a> › '+esc(d.t)+'</div><div class="page-h dj-h"><h1>'+d.icon+' '+esc(d.t)+'</h1></div>'+
+      '<dl class="dj-brief"><div><dt>What</dt><dd>'+d.what+'</dd></div><div><dt>Why</dt><dd>'+d.why+'</dd></div><div><dt>How</dt><dd>'+d.how+'</dd></div><div><dt>When to use it</dt><dd>'+d.when+'</dd></div></dl>'+
+      '<div class="dj dj-stage" id="djroot"></div><div class="dj-row dj-nav"><a class="btn ghost" href="#dojo">← All drills</a><a class="btn ghost" href="#lesson/'+d.lesson+'">Learn it: lesson '+d.lesson+'</a><a class="btn ghost" href="#dojo/'+nx.id+'">Next: '+esc(nx.t)+' →</a></div></div>';
+    DOJO.mount(d.id,$("#djroot"),function(){logStudyDay()});return;
+  }
+  var n=Object.keys(b).length;
+  var h='<div class="wide"><div class="dj-hero"><div class="page-h"><h1>🥋 The Dojo</h1><p>Six drills. In each one you make the call an expert would make, then see what happens and why. They take about five minutes. Do one a day and repeat the ones you miss.</p><p class="dj-count">'+(n?n+' of '+DR.length+' finished. A thread lights up as your best score rises.':'Each thread is a drill. Finish one and its thread lights up.')+'</p></div>'+loomSVG()+'</div><div class="lab-grid">';
+  DR.forEach(function(d){var s=b[d.id];h+='<a class="lab-card dj-card rv" href="#dojo/'+d.id+'"><span class="dj-ic">'+d.icon+'</span><b>'+esc(d.t)+'</b><p>'+d.what+'</p><span class="in">'+esc(d.skill)+' · '+d.min+' min'+(s?' · <strong>best '+s.s+'/'+s.m+'</strong>':'')+'</span></a>'});
+  h+='</div><div class="callout tip"><b>Ready for the real thing?</b> The <a href="#live">Live Lab</a> sends real requests to Claude with your own key and shows the cost of each. The full reasoning behind the drills is in <a href="#track/t17">Track 17</a>.</div></div>';
+  v.innerHTML=h;reveal(v);
+}
+function renderLive(){
+  var v=$("#view");
+  v.innerHTML='<div class="wide"><div class="page-h"><h1>⚡ The Live Lab</h1><p>Real requests, real answers, real cost. Pick an experiment, guess what will happen, then run it. Each run usually costs less than a few cents on Haiku or Sonnet.</p></div><div id="llroot" class="dj"></div></div>';
+  LIVELAB.render($("#llroot"));
+}
+
 /* ---------- GLOSSARY ---------- */
 function renderGlossary(q){
   var v=$("#view");
@@ -674,7 +707,7 @@ function renderGlossary(q){
 /* ---------- CHEATSHEETS ---------- */
 function renderCheats(focus){
   var v=$("#view");
-  var h='<div class="wide"><div class="page-h"><h1>⚡ Cheat Sheets</h1><p>One dense card per track. Each links back to its track; every track page links here. Print any card — the chrome disappears on paper.</p>'+
+  var h='<div class="wide"><div class="page-h"><h1>⚡ Cheat Sheets</h1><p>One dense card for each track. Each links back to its track; every track page links here. Print any card — the chrome disappears on paper.</p>'+
   '<button class="btn ghost" onclick="window.print()">🖨 Print</button></div><div class="cs-grid">';
   CHEATSHEETS.forEach(function(c){
     h+='<div class="cs-card rv" id="cs-'+c.tid+'"><div class="csh"><b>'+esc(c.title)+'</b><a href="#track/'+c.tid+'">track →</a></div>';
@@ -719,7 +752,7 @@ var SRS_NEW_PER_DAY=12, DAY=864e5;
 function srsState(){return LSget("cards",{})}
 function srsSaveState(st){LSset("cards",st)}
 function srsSeedDue(cid){var st=srsState();st[cid]=srsUpdate(st[cid],"again");srsSaveState(st);} // resurface a missed concept ASAP
-function srsNorm(s){ // normalise, migrating old {box,due} records
+function srsNorm(s){ // normalize, migrating old {box,due} records
   if(!s)return null;
   if(s.ef==null){var box=s.box||0;return {ef:2.5,reps:box,ivl:[1,3,7,21,60][box]||1,due:s.due||Date.now(),seen:true}}
   return s;
@@ -1066,11 +1099,11 @@ function renderCert(){
     shareThing("Claude Mastery",msg+" — learning to build and sell AI agents.",courseURL(),$("#certMsg"));});
 }
 function renderTrust(){
-  var v=$("#view"),F=window.FACTS,rev=(F&&F.reviewed)||"2026-10-23";
+  var v=$("#view"),F=window.FACTS,rev=(F&&F.reviewed)||"2026-12-30";
   var h='<div class="wrap"><div class="page-h"><h1>🛡️ Trust &amp; Method</h1><p>How this course is built, how it stays current, and how your data is handled. No spin — audit any of it.</p></div>';
   h+='<div class="sec"><h3>Who made this</h3><p>Claude Mastery — Zero to Operator is an independent, self-paced course built by U E Sai Pavan Vamshi Krishna to teach Claude end-to-end: how it works, prompting, the app and Cowork, Claude Code, MCP, the API, agents, and how to turn the skill into income. It is not an official Anthropic product, and completion here is a personal learning record, not an accredited credential.</p></div>';
   h+='<div class="sec"><h3>How it stays current</h3><p>Fast-moving facts — model names, prices, plan limits — don’t live scattered in the lessons; they live in one file with a <b>verified date</b> and a link to the official source. Anything past its review window is flagged automatically, and a scheduled check re-audits the source pages. You can inspect every figure on the <a href="#current">Current facts</a> page. Last full review: <b>'+esc(rev)+'</b>. When you spot something out of date, the honest move is to check the official source — and every fact tells you where that is.</p></div>';
-  h+='<div class="sec"><h3>How your data is handled</h3><p>There is no account and no login. Everything about your progress — lessons done, streak, flashcard schedule, quiz scores, your name on the certificate — is stored <b>only in your browser</b> (localStorage), never sent to a server. That is why backing up matters: clearing your browser erases it. Export/import lives on the <a href="#progress">Progress</a> page. The course is a static site; it sets no tracking cookies of its own.</p></div>';
+  h+='<div class="sec"><h3>How your data is handled</h3><p>There is no account and no login. Everything about your progress — lessons done, streak, flashcard schedule, quiz scores, your name on the certificate — is stored <b>only in your browser</b> (localStorage), never sent to a server. The Live Lab keeps your API key in the memory of that tab only and sends it only to Anthropic. That is why backing up matters: clearing your browser erases it. Export/import lives on the <a href="#progress">Progress</a> page. The course is a static site; it sets no tracking cookies of its own.</p></div>';
   h+='<div class="sec"><h3>How we handle truth</h3><p>The course teaches a truth discipline (Lesson 1.6) and holds itself to it: claims about what Claude can do are framed against real capabilities and honest limits, the money tracks show realistic ranges rather than hype, and where something depends on your effort or the market, it says so. If a lesson overstates or ages badly, that’s a bug — verify against primary sources and treat the lesson as the map, not the territory.</p></div>';
   h+='<div class="callout gold" style="margin-top:18px"><b>Audit invitation.</b> Open the <a href="#current">Current facts</a> page, click any source link, and check it against Anthropic’s own pages. A course about Claude should be the easiest one in the world to fact-check.</div>';
   h+='</div>';
@@ -1143,7 +1176,7 @@ function renderStart(){
   '<li><b>Minute 16–19:</b> Do lesson 1.1’s “Do it for real” exercise in an actual Claude tab.</li>'+
   '<li><b>Minute 19–20:</b> Open <a href="#cards">Flashcards</a>, answer whatever is due (today: 1 card). Stop. You’re done for day one.</li></ul>'+
   '<div class="callout gold"><b>The daily loop:</b> one lesson → its lab → its real-tool exercise → quiz → mark complete → flashcards due that day. 30–45 minutes. Miss a day? Just continue — the streak counter forgives what matters: coming back.</div>'+
-  '<div class="callout note"><b>Five rules.</b> 1) Do the real-tool exercises — reading about Claude without using Claude is how you stay average. 2) Wrong quiz answers are the course working, not failing. 3) One lesson per sitting beats four lessons on Sunday. 4) The money tracks (11–13) will tempt you to skip ahead — the people who make money are the ones who didn’t. 5) When a fact might have changed after October 2026, the lesson tells you exactly where to check.</div>'+
+  '<div class="callout note"><b>Five rules.</b> 1) Do the real-tool exercises — reading about Claude without using Claude is how you stay average. 2) Wrong quiz answers are the course working, not failing. 3) One lesson per sitting beats four lessons on Sunday. 4) The money tracks (11–13) will tempt you to skip ahead — the people who make money are the ones who didn’t. 5) When a fact might have changed after December 2026, the lesson tells you exactly where to check.</div>'+
   '</div></div>';
   v.innerHTML=h;
 }
@@ -1175,7 +1208,7 @@ function palette(){
   FLAT.forEach(function(l){var body=lessonText(LESSONS[l.id],l.id);idx.push({t:l.id+" · "+l.title,s:"Track "+l.tn,href:"#lesson/"+l.id,body:body.toLowerCase(),full:body})});
   GLOSSARY.forEach(function(g){idx.push({t:g.t,s:"glossary",href:"#glossary/"+encodeURIComponent(g.t),body:(g.d||"").toLowerCase(),full:g.d||""})});
   CHEATSHEETS.forEach(function(c){idx.push({t:c.title,s:"cheat sheet",href:"#cheats/"+c.tid})});
-  [["Labs hub","#labs"],["Progress","#progress"],["Current facts","#current"],["The essential path","#spine"],["Interview bank","#interview"],["Daily review","#cards"],["Start here","#start"],["Your certificate","#cert"],["Trust & method","#trust"],["Showcase","#showcase"],["Prompt Pack (download)","#progress"]].forEach(function(x){idx.push({t:x[0],s:"page",href:x[1]})});
+  [["The Dojo: practice drills","#dojo"],["Live Lab: run real Claude requests","#live"],["Labs hub","#labs"],["Progress","#progress"],["Current facts","#current"],["The essential path","#spine"],["Interview bank","#interview"],["Daily review","#cards"],["Start here","#start"],["Your certificate","#cert"],["Trust & method","#trust"],["Showcase","#showcase"],["Prompt Pack (download)","#progress"]].forEach(function(x){idx.push({t:x[0],s:"page",href:x[1]})});
   function open(){pal.classList.add("open");inp.value="";draw("");inp.focus()}
   function close(){pal.classList.remove("open")}
   function draw(q){
@@ -1265,6 +1298,8 @@ function route(){
     if(h==="#home"||h==="#")renderHome();
     else if(h==="#start")renderStart();
     else if(h==="#labs")renderLabs();
+    else if(h==="#live")renderLive();
+    else if((mm=h.match(/^#dojo(?:\/([a-z]+))?$/)))renderDojo(mm[1]);
     else if(h==="#progress")renderProgress();
     else if(h==="#spine")renderSpine();
     else if(h==="#cert")renderCert();

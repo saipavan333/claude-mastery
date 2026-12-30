@@ -40,7 +40,7 @@ var E=window.EASE, VZ=window.VZ;
   s.link({x:170,y:146,w:140,h:64,cx:240,cy:178},{x:326,y:146,w:140,h:64,cx:396,cy:178});
   s.text(W/2,232,"≈ 1.8 tokens per English word on today's models","sm");
   E["1.2"]={
-    plain:"<p>Claude does not read whole words. It cuts text into small pieces called <b>tokens</b>, and one English word is about 1.8 tokens on today's models.</p><p>Everything Claude can see at one moment sits in its <b>context window</b>: your message, the whole chat, any files, and the answer it is writing.</p><p>The window is big (one million tokens on current models) but not endless, and answers get worse as it gets crowded. When it is full, the app has to summarise or drop older parts, which is why long chats seem to «forget». A new chat starts with an empty window.</p>",
+    plain:"<p>Claude does not read whole words. It cuts text into small pieces called <b>tokens</b>, and one English word is about 1.8 tokens on today's models.</p><p>Everything Claude can see at one moment sits in its <b>context window</b>: your message, the whole chat, any files, and the answer it is writing.</p><p>The window is big (one million tokens on current models) but not endless, and answers get worse as it gets crowded. When it is full, the app has to summarize or drop older parts, which is why long chats seem to «forget». A new chat starts with an empty window.</p>",
     map:[["The desk","The context window"],["Lego bricks","Tokens"],["How many bricks fit on the desk","The token limit (1M on current models)"],["Clearing the desk and starting a fresh page","Starting a new chat with a summary"]],
     breaks:"A real desk keeps what you put on it. When Claude's window is crowded, it can still «see» everything but can pay less attention to the middle, so a full desk hurts quality before it overflows.",
     viz:{svg:s.svg(),cap:"Top: every part of the job shares one window. Bottom: text is cut into tokens before it goes in, and each token takes room."},
@@ -58,7 +58,7 @@ var E=window.EASE, VZ=window.VZ;
         s.text(12,94,"orange system · gold files · teal chat · violet answer","sm","start");
         root.querySelector("#v12").innerHTML=s.svg();
         var pct=used/cap*100;
-        root.querySelector("#o12").innerHTML="Used: <b>"+Math.round(used).toLocaleString()+" tokens</b> ("+pct.toFixed(1)+"% of 1M). "+(used>cap?"<b>Over the limit</b>: this will not fit. Summarise or split the files.":pct>50?"It fits, but a crowded window hides details in the middle. Trim what the task doesn't need.":"Plenty of room.");}
+        root.querySelector("#o12").innerHTML="Used: <b>"+Math.round(used).toLocaleString()+" tokens</b> ("+pct.toFixed(1)+"% of 1M). "+(used>cap?"<b>Over the limit</b>: this will not fit. Summarize or split the files.":pct>50?"It fits, but a crowded window hides details in the middle. Trim what the task doesn't need.":"Plenty of room.");}
       a.addEventListener("input",draw);b.addEventListener("input",draw);draw();}},
     line:"Claude reads in small pieces called tokens, and only so many fit on its desk at once."
   };
@@ -68,16 +68,16 @@ var E=window.EASE, VZ=window.VZ;
 (function(){
   var W=480,s=VZ.scene(W,262,"Output price per million tokens for each current model, and the selection rule");
   s.text(W/2,16,"OUTPUT PRICE PER 1M TOKENS (API LIST PRICE)","sm h");
-  var rows=[["Haiku 5.5","$0.50*",0.5,"e"],["Sonnet 5.5","$10",10,"t"],["Opus 5.5","$20",20,"a"],["Fable 5.1","$50",50,"v"]];
-  rows.forEach(function(r,i){var y=34+i*34;s.text(14,y+11,r[0],"tx b","start");s.bar(110,y,300,22,Math.max(r[2]/50,0.012),r[3]);s.text(420,y+11,r[1],"tx","start");});
+  var rows=[["Haiku 5.5","$0.50*",0.5,"e"],["Sonnet 5.6","$10",10,"t"],["Opus 5.6","$20",20,"a"],["Fable 5.2","$40",40,"v"]];
+  rows.forEach(function(r,i){var y=34+i*34;s.text(14,y+11,r[0],"tx b","start");s.bar(110,y,300,22,Math.max(r[2]/40,0.0125),r[3]);s.text(420,y+11,r[1],"tx","start");});
   var a=s.box(14,182,140,50,"Start: Sonnet","the workhorse","t"),b=s.box(326,182,140,50,"Escalate","Opus, then Fable","a"),c=s.box(170,182,140,50,"Descend","Haiku for volume","e");
   s.link(a,b,"high stakes or it fails",{bend:-34,ly:-6});s.link(a,c,"simple + many");
   s.text(W/2,252,"* Haiku 5.5 price for prompts up to 100k tokens","sm");
   E["1.3"]={
-    plain:"<p>Claude is not one model but a family of four, and they differ in brains, speed and price.</p><p><b>Haiku</b> is small, fast and cheap, and <b>Sonnet</b> is the everyday workhorse. <b>Opus</b> is the flagship for serious work, and <b>Fable</b> is the premium top tier for the hardest long jobs.</p><p>Choosing well matters because the top model can cost 100 times more per word than the cheapest. Most work belongs on Sonnet.</p>",
+    plain:"<p>Claude is not one model but a family of four, and they differ in brains, speed and price.</p><p><b>Haiku</b> is small, fast and cheap, and <b>Sonnet</b> is the everyday workhorse. <b>Opus</b> is the flagship for serious work, and <b>Fable</b> is the premium top tier for the hardest long jobs.</p><p>Choosing well matters because the top model can cost 80 times more per word than the cheapest. Most work belongs on Sonnet.</p>",
     map:[["Cycle","Haiku: quick, cheap trips in large numbers"],["Scooter","Sonnet: the everyday ride"],["Bus","Opus: carries the heavy load"],["Chartered coach","Fable: the rare, long, demanding trip"],["Fitting the vehicle to the trip","Matching the model to the task's stakes and volume"]],
     breaks:"Vehicles keep the same speed for every rider. Models don't: you can also turn up a model's thinking effort, so a cheaper model that thinks harder sometimes beats a bigger one.",
-    viz:{svg:s.svg(),cap:"Bars are to scale (list prices from the pricing page, checked 3 Nov 2026). The rule below them is the habit: start on Sonnet, escalate on stakes, descend for volume."},
+    viz:{svg:s.svg(),cap:"Bars are to scale (list prices from the pricing page, checked 30 Dec 2026). The rule below them is the habit: start on Sonnet, escalate on stakes, descend for volume."},
     line:"Pick the smallest Claude that does the job well, and step up only when the job is hard or important."
   };
 })();
@@ -85,7 +85,7 @@ var E=window.EASE, VZ=window.VZ;
 /* ---------- 1.4 ---------- */
 (function(){
   var s=VZ.fan({t:"The same\nClaude models",s:"one family",tone:"a"},[
-    {t:"Chat app",s:"talk, write, analyse"},{t:"Cowork",s:"works on your folders"},{t:"Claude Code",s:"your code + terminal"},
+    {t:"Chat app",s:"talk, write, analyze"},{t:"Cowork",s:"works on your folders"},{t:"Claude Code",s:"your code + terminal"},
     {t:"Chrome",s:"clicks and types on sites"},{t:"Excel",s:"inside the workbook"},{t:"Slack / M365",s:"your team's chat + docs"},{t:"API + Agent SDK",s:"software you build",tone:"b"}
   ],{w:480,bh:46,gy:6,kw:190,cw:130,aria:"One family of models reaching seven surfaces"});
   E["1.4"]={
@@ -110,7 +110,7 @@ var E=window.EASE, VZ=window.VZ;
     plain:"<p>You can use Claude for free, or pay monthly for more. The paid plans are Pro, Max, Ultra, and Team or Enterprise for companies.</p><p>Each step up gives you more usage before you hit a limit. Bigger plans also add features, and Max, Ultra and Team include some API credits.</p><p>The API is different. It is a meter for software you build, and you pay for exactly the tokens your app uses.</p>",
     map:[["Free data pack","Free plan with capped usage"],["Monthly pack","Pro"],["Big pack for all-day streaming","Max and Ultra"],["A family or office plan","Team and Enterprise"],["A prepaid meter for one device","The API, billed per token"]],
     breaks:"A data pack counts megabytes. Claude counts tokens, and Cowork or Claude Code burn far more tokens per task than chat, so the same plan runs out faster when Claude does more work.",
-    viz:{svg:s.svg(),cap:"Each rung holds more usage than the one below (prices from claude.com/pricing, checked 3 Nov 2026). The API is a separate meter, not a rung."},
+    viz:{svg:s.svg(),cap:"Each rung holds more usage than the one below (prices from claude.com/pricing, checked 30 Dec 2026). The API is a separate meter, not a rung."},
     line:"Pay for the smallest plan whose limit you actually hit, and remember the API is a separate meter."
   };
 })();

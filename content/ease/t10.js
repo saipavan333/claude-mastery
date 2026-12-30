@@ -56,7 +56,7 @@ E["10.2"]={
   E["10.3"]={
     plain:"<p>The <b>Agent SDK</b> (software development kit) is the engine of Claude Code, packaged as a library for Python and TypeScript.</p><p>It gives your own program the agent loop, built-in tools like reading files and running commands, sub-agents, hooks, permissions and MCP.</p><p>So you don't rebuild the loop yourself. You add your prompt, your tools and your rules, and run it inside your app.</p>",
     map:[["A ready-made engine","The SDK's agent loop and tools"],["The car you put it in","Your application"],["Your steering and brakes","Your prompt, tools, hooks and permissions"]],
-    breaks:"An engine works the same in any car. Your agent's behaviour depends heavily on the prompt and tools you give it, so the SDK doesn't make a good agent by itself.",
+    breaks:"An engine works the same in any car. Your agent's behavior depends heavily on the prompt and tools you give it, so the SDK doesn't make a good agent by itself.",
     viz:{svg:s.svg(),cap:"The SDK sits inside your app and brings Claude Code's machinery with it."},
     line:"The Agent SDK lets you put Claude Code's engine inside your own app."
   };
@@ -93,7 +93,7 @@ function v105(p,k){
   return s.svg();
 }
 E["10.5"]={
-  plain:"<p>An agent you can't trust is just automated risk, and <b>reliability</b> is how you earn trust.</p><p>Test it on a fixed set of real tasks (an <b>eval</b>). Add <b>guardrails</b> (hard rules it can't break) and checks that catch mistakes. And put a person at the few points where human judgement really matters.</p><p>One number trips people up: an agent that succeeds 90% of the time fails often when it runs many times in a row.</p>",
+  plain:"<p>An agent you can't trust is just automated risk, and <b>reliability</b> is how you earn trust.</p><p>Test it on a fixed set of real tasks (an <b>eval</b>). Add <b>guardrails</b> (hard rules it can't break) and checks that catch mistakes. And put a person at the few points where human judgment really matters.</p><p>One number trips people up: an agent that succeeds 90% of the time fails often when it runs many times in a row.</p>",
   map:[["The driving test","Evals"],["The seatbelt","Guardrails"],["The adult in the passenger seat","A human approval step"],["Passing the test once vs driving safely every day","pass@k vs pass^k"]],
   breaks:"A driver who passes the test keeps the skill. An agent's success rate can drift when the model, tools or inputs change, so evals have to run again.",
   viz:{cap:"Slide the per-run success rate and the number of runs. pass^k falls fast, which is why 90% isn't good enough for daily use."},
@@ -102,7 +102,7 @@ E["10.5"]={
     var a=root.querySelector("#r105a"),b=root.querySelector("#r105b");
     function draw(){root.querySelector("#p105").textContent=a.value+"%";root.querySelector("#k105").textContent=b.value;root.querySelector("#v105").innerHTML=v105(a.value/100,+b.value);}
     a.addEventListener("input",draw);b.addEventListener("input",draw);draw();}},
-  line:"Test agents, give them hard limits, and keep a human where judgement matters."
+  line:"Test agents, give them hard limits, and keep a human where judgment matters."
 };
 
 /* ---------- 10.6 ---------- */
@@ -119,7 +119,7 @@ E["10.5"]={
   E["10.6"]={
     plain:"<p>An agent that reads untrusted content and has tools is a target. Hidden text can try to hijack it.</p><p>So design as if it will be tricked. Run it in a <b>sandbox</b>, a fenced-off space where mistakes can't spread. Give it only the tools it needs, called <b>least privilege</b>. And make a person approve anything consequential, like sending money or email.</p>",
     map:[["Only the keys to the rooms they need","Least-privilege tools"],["No master key","No broad credentials"],["A note slipped under the door","A prompt injection"],["Checking with you before opening the safe","A human approval step"]],
-    breaks:"A helper might recognise a forged note. An agent often can't, so the defence has to be in the design, not in hoping it notices.",
+    breaks:"A helper might recognize a forged note. An agent often can't, so the defense has to be in the design, not in hoping it notices.",
     viz:{svg:s.svg(),cap:"Inside the fence the agent can only do small, safe things. Anything that leaves the fence passes a human."},
     line:"Give an agent only the keys it needs, fence it in, and approve its big moves yourself."
   };

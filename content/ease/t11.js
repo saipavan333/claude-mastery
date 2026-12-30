@@ -1,6 +1,6 @@
 /* Pass 2 — Track 11 (Freelancing & Services). Market rates in 11.1 were not
    re-verified in pass 1, so the simple layer uses no market numbers; the one
-   worked figure (11.4) is labelled as an example. */
+   worked figure (11.4) is labeled as an example. */
 (function(){
 var E=window.EASE, VZ=window.VZ;
 
@@ -30,7 +30,7 @@ var E=window.EASE, VZ=window.VZ;
   s.text(200,224,"one buyer, one outcome, one price: easy to find and say yes to","sm");
   E["11.2"]={
     plain:"<p>«I can do anything with AI» is hard to buy. A <b>productized service</b> is one specific result, for one kind of buyer, at a set price.</p><p>Fill in one sentence: I turn <b>X</b> into <b>Y</b> for <b>Z</b>, in <b>T</b> time, for <b>P</b>. For example: I turn messy invoices into a clean monthly report for small clinics, in 48 hours, for a fixed price.</p><p>Offers like that sell faster and are easier to repeat.</p>",
-    map:[["A stall with no sign","«I do everything»"],["«Birthday cards in 24 hours»","A productized offer"],["People remembering the stall","Buyers recognising and referring you"]],
+    map:[["A stall with no sign","«I do everything»"],["«Birthday cards in 24 hours»","A productized offer"],["People remembering the stall","Buyers recognizing and referring you"]],
     breaks:"A stall's sign can stay the same for years. Your offer should change when buyers keep asking for something slightly different.",
     viz:{svg:s.svg(),cap:"The five blanks of a productized offer, filled in with an example."},
     line:"Sell one clear result to one kind of buyer at one price."
