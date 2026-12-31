@@ -649,3 +649,28 @@ kbd{border:1px solid var(--line2);border-bottom-width:2px;border-radius:6px;padd
 .lg-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .lg-scroll>svg{max-width:none!important}
 .lg-scrolling::after{content:"swipe sideways to see the whole diagram \2192";display:block;position:sticky;left:0;font-size:12px;color:var(--mut);padding:4px 12px 6px}
+
+/* ---- 2026-12-30: Open in Claude + Track 17 labs ---- */
+.openbtn{display:inline-block;margin:0 14px 14px 18px;padding:8px 14px;border-radius:10px;border:1px solid var(--line2);background:var(--bg3);color:var(--ember2);font:600 13px var(--sans);text-decoration:none}
+.openbtn:hover,.openbtn:focus-visible{border-color:var(--ember)}
+.l17{display:block;margin:14px 0 6px;color:var(--mut);font-size:13px}
+.t17,.i17{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid var(--line2);background:var(--bg3);color:var(--ink);padding:11px 13px;font:13.5px/1.55 var(--mono)}
+.t17{resize:vertical}.t17.plain17,.i17{font-family:var(--sans);font-size:15px}
+.t17:focus,.i17:focus{outline:2px solid var(--ember);outline-offset:1px}
+.o17{margin-top:12px;color:var(--ink);font-size:15px}
+.k17{color:var(--mut);font-size:13px;margin:6px 0}
+.s17{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin:8px 0;border-radius:10px;background:var(--bg3);border:1px solid var(--line2);font-size:14.5px;line-height:1.5;color:var(--ink)}
+.s17>b{flex:none;width:20px;text-align:center}.s17.ok>b{color:var(--green)}.s17.stop>b{color:var(--rose)}.s17.warn>b{color:var(--gold)}
+.n17{margin-top:12px}
+.c17{padding:18px;border-radius:14px;border:1px solid var(--line2);background:var(--bg3);color:var(--ink);font-size:17px;line-height:1.5;margin:8px 0}
+.c17 h3{margin:4px 0 6px}.p17{white-space:pre-wrap;font:13px/1.6 var(--mono);color:var(--ink);margin:10px 0 0}
+.big17{font:700 30px var(--disp);color:var(--ember2);margin:0}
+.a17{white-space:pre-wrap;line-height:1.55}
+.grid17{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.col17{border:1px solid var(--line2);border-radius:12px;padding:12px;min-width:0;overflow-wrap:anywhere}
+.col17 label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;color:var(--mut);font-size:13px}
+.dots17{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin:8px 0}
+.dots17 button{height:40px;border-radius:9px;border:1px solid var(--line2);background:var(--bg3);color:var(--mut);cursor:pointer;font:600 13px var(--sans)}
+.dots17 .dn{background:rgba(125,217,122,.18);color:var(--green)}.dots17 .cu{border:2px solid var(--ember);color:var(--ink)}
+.wbtn:disabled{opacity:.6;cursor:default}.wbtn.on:disabled{opacity:1}
+@media (max-width:640px){.grid17{grid-template-columns:1fr}}

@@ -62,7 +62,7 @@ FLAT.forEach(m => {
   const hashUrl = '../#lesson/' + m.id;
   const title = m.id + ' · ' + m.title + ' — Claude Mastery';
   const desc = clip(strip(L.sub) || strip(L.breath), 155);
-  const ogImg = BASE + 'og/' + m.id + '.png';
+  const ogImg = BASE + 'og/' + (fs.existsSync(path.join(ROOT, 'og', m.id + '.png')) ? m.id : 'og-default') + '.png';   // no picture yet? use the default, never a broken link
 
   // crawler-readable body: sub, one-breath, section headings+text, recap
   let body = '<h1>' + html(m.id + ' · ' + m.title) + '</h1>';
@@ -171,7 +171,7 @@ console.log('Wrote sitemap.xml (' + (pages+1) + ' urls) and robots.txt');
 
 /* generate OG images (best-effort; needs Python + Pillow) */
 try {
-  execFileSync('python3', [path.join(__dirname, 'build_og.py')], { stdio: 'inherit' });
+  if (process.argv.indexOf('--no-og') < 0) execFileSync('python3', [path.join(__dirname, 'build_og.py')], { stdio: 'inherit' });
 } catch (e) {
   console.warn('OG images not generated (run: python3 tools/build_og.py — needs Pillow). Continuing.');
 }

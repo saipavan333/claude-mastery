@@ -1,9 +1,9 @@
 /* Pass 2 — Track 9 (The Claude API). Prices are the pass-1 verified list
    prices (platform.claude.com/docs/en/about-claude/pricing, checked
-   2026-11-03), per million tokens:
-     Sonnet 5.5  input $2 · 5-min cache write $2.50 · cache read $0.10 · output $10
-     Opus 5.5    input $4 · output $20     Haiku 5.5 (prompts ≤100k) input $0.10 · output $0.50
-   NOTE: the claude-api skill's cached Sonnet 5.5 cache-read figure ($0.20)
+   2026-12-30), per million tokens:
+     Sonnet 5.6  input $2 · 5-min cache write $2.50 · cache read $0.10 · output $10
+     Opus 5.6    input $4 · output $20     Haiku 5.5 (prompts ≤100k) input $0.10 · output $0.50
+   NOTE: the claude-api skill's cached Sonnet 5.6 cache-read figure ($0.20)
    is stale; the live pricing page says $0.10 and that is what we use. */
 (function(){
 var E=window.EASE, VZ=window.VZ;
@@ -83,17 +83,17 @@ var E=window.EASE, VZ=window.VZ;
 (function(){
   var s=VZ.scene(400,256,"Structured outputs: a JSON schema constrains the answer; check stop_reason first");
   var sc=s.box(14,14,160,96,"JSON schema","vendor: string\ntotal: number\nadditionalProperties:\nfalse","v");
-  var c=s.box(214,30,172,60,"Claude","must fit the schema","a");
+  var c=s.box(214,30,172,60,"Claude","fills in the form","a");
   s.link(sc,c);
-  var ok=s.box(214,130,172,64,"Valid JSON","parse, no guessing","e"),bad=s.box(14,130,160,64,"refusal or\nmax_tokens","shape may break","r");
+  var ok=s.box(214,130,172,64,"Valid JSON","safe to read","e"),bad=s.box(14,130,160,64,"Any other\nstop reason","retry, then a person","r");
   s.link(c,ok,"end_turn");s.link(c,bad,"check first",{bend:18});
-  s.text(200,222,"the schema guarantees shape, not truth","sm h");
+  s.text(200,222,"the form fixes the shape, not the truth","sm h");
   E["9.5"]={
-    plain:"<p>Programs need answers in an exact shape, usually <b>JSON</b>: labelled fields like <code>{\"total\": 412.5}</code>.</p><p><b>Structured outputs</b> let you give Claude a schema, a description of the fields and their types. The answer is then forced to match it, so your code can read it without guessing.</p><p>Two catches. If Claude refuses or runs out of room, the shape can break, so check why it stopped first. And a correct shape doesn't mean correct facts.</p>",
-    map:[["The printed form","The JSON schema"],["Each labelled box","A required field with a type"],["The pen that can only write in boxes","Constrained decoding that forces the shape"]],
-    breaks:"A form physically stops you writing outside the box. A schema does too, except when Claude refuses or hits max_tokens, and it never checks that what's written is true.",
+    plain:"<p>Programs need answers in an exact shape, usually <b>JSON</b>: labelled fields like <code>{\"total\": 412.5}</code>.</p><p><b>Structured outputs</b> let you give Claude a schema, a description of the fields and their types. Claude fills in that form, so your code can read it without guessing.</p><p>Two catches. Once in a while the form comes back unfinished, so check <code>stop_reason</code> first and only read it when it says <code>end_turn</code>. And a tidy form can still have a wrong fact written in it.</p>",
+    map:[["The printed form","The JSON schema"],["Each labelled box","A required field with a type"],["The «completed» stamp","stop_reason is end_turn"]],
+    breaks:"A clerk would notice a silly answer on a form. A schema never does: it checks the boxes, not whether what's written is true.",
     viz:{svg:s.svg(),cap:"The schema fixes the shape. Your code checks stop_reason before trusting it."},
-    line:"Give Claude a JSON schema and the answer comes back in exactly that shape."
+    line:"Give Claude a JSON schema and read the answer only when Claude says it finished."
   };
 })();
 
@@ -101,8 +101,8 @@ var E=window.EASE, VZ=window.VZ;
 var P96={base:2,write:2.5,read:0.1};
 function v96(mode){
   var tok=100000,c={none:tok*P96.base/1e6,miss:tok*P96.write/1e6,hit:tok*P96.read/1e6};
-  var s=VZ.scene(400,262,"Cost of a 100,000-token prefix with no cache, a cache miss and a cache hit on Sonnet 5.5");
-  s.text(200,14,"COST OF A 100,000-TOKEN PREFIX · SONNET 5.5","sm h");
+  var s=VZ.scene(400,262,"Cost of a 100,000-token prefix with no cache, a cache miss and a cache hit on Sonnet 5.6");
+  s.text(200,14,"COST OF A 100,000-TOKEN PREFIX · SONNET 5.6","sm h");
   [["No cache","none","n",P96.base],["Miss (write)","miss","g",P96.write],["Hit (read)","hit","e",P96.read]].forEach(function(r,i){var y=34+i*44,on=r[1]===mode;
     s.text(14,y+13,r[0],on?"tx b":"sm","start");s.bar(130,y,180,26,c[r[1]]/c.miss,on?r[2]:"n");s.text(320,y+13,"$"+c[r[1]].toFixed(2),on?"tx b":"sm","start");});
   var req=s.box(14,176,110,48,"Request","same prefix","b"),cache=s.box(150,176,110,48,mode==="hit"?"Found in cache":mode==="miss"?"Not cached yet":"No cache",mode==="hit"?"read for 5%":mode==="miss"?"store it, 1.25×":"full price",mode==="hit"?"e":mode==="miss"?"g":"n");
@@ -111,10 +111,10 @@ function v96(mode){
   return s.svg();
 }
 E["9.6"]={
-  plain:"<p>Many apps send the same long beginning on every call: a big system prompt, a document, some examples. <b>Prompt caching</b> stores that beginning so later calls don't pay full price for it.</p><p>The first call writes it to the cache and costs a little extra. Later calls that reuse it within a few minutes read it for a small fraction of the price. On Sonnet 5.5 and Opus 5.5 that's 5% of the normal input price.</p><p>The <b>Batch API</b> is a separate saving: send non-urgent requests together and pay half price.</p>",
+  plain:"<p>Many apps send the same long beginning on every call: a big system prompt, a document, some examples. <b>Prompt caching</b> stores that beginning so later calls don't pay full price for it.</p><p>The first call writes it to the cache and costs a little extra. Later calls that reuse it within a few minutes read it for a small fraction of the price. On Sonnet 5.6 and Opus 5.6 that's 5% of the normal input price.</p><p>The <b>Batch API</b> is a separate saving: send non-urgent requests together and pay half price.</p>",
   map:[["One copy kept in the class library","The cached prefix"],["Everyone reading that copy instead of buying one","Later calls reading the cache at 5%"],["Buying the first copy","The cache write (1.25× on the first call)"]],
   breaks:"A library copy stays on the shelf. A cached prefix expires after 5 minutes without use (or 1 hour if you pay for that), and it only works for calls in your own workspace. It also only matches from the very start: change one word early in the prompt and everything after that word is a fresh, full-price write.",
-  viz:{cap:"Switch between the three cases. The prices are Sonnet 5.5 list prices per million tokens: input $2, cache write $2.50, cache read $0.10."},
+  viz:{cap:"Switch between the three cases. The prices are Sonnet 5.6 list prices per million tokens: input $2, cache write $2.50, cache read $0.10."},
   play:{t:"Cache hit or miss?",inFig:1,build:function(root){
     var modes=["none","miss","hit"],k=2;root.innerHTML='<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="wbtn" data-m="0">No cache</button><button class="wbtn" data-m="1">First call (miss)</button><button class="wbtn" data-m="2">Repeat call (hit)</button></div><div id="v96"></div><div class="vpout" id="o96"></div>';
     var msg=["Every call pays the full $2 per million tokens for the prefix.","The first call pays 1.25× to write the prefix into the cache ($2.50 per million).","Calls within the cache lifetime read the prefix at $0.10 per million, 5% of the input price."];
@@ -131,9 +131,9 @@ function v97(pct){
   var allS=N*cs,mix=N*(pct/100*ch+(1-pct/100)*cs);
   var s=VZ.scene(400,214,"Routing a share of simple calls to Haiku lowers cost per thousand calls");
   s.text(200,14,"1,000 CALLS · 2,000 TOKENS IN, 500 OUT EACH","sm h");
-  s.text(14,47,"All Sonnet 5.5","sm","start");s.bar(130,34,180,26,1,"t");s.text(320,47,"$"+allS.toFixed(2),"tx b","start");
+  s.text(14,47,"All Sonnet 5.6","sm","start");s.bar(130,34,180,26,1,"t");s.text(320,47,"$"+allS.toFixed(2),"tx b","start");
   s.text(14,91,"Your mix","sm","start");s.bar(130,78,180,26,mix/allS,"e");s.text(320,91,"$"+mix.toFixed(2),"tx b","start");
-  s.box(14,128,180,40,"Sonnet 5.5 "+(100-pct)+"%",null,"t",{rx:6});
+  s.box(14,128,180,40,"Sonnet 5.6 "+(100-pct)+"%",null,"t",{rx:6});
   s.box(206,128,180,40,"Haiku 5.5 "+pct+"%",null,"g",{rx:6});
   s.text(200,196,"only route calls Haiku passes your eval on (Lesson 3.6)","sm");
   return s.svg();
@@ -142,7 +142,7 @@ E["9.7"]={
   plain:"<p>An AI product makes money only if each user costs less than they pay. <b>Cost engineering</b> is designing for that on purpose.</p><p>The biggest lever is the model mix. Send each task to the cheapest model that does it well, often Haiku for simple sorting and Sonnet for real thinking. Then trim tokens, cache repeated text and batch what can wait.</p><p>Do the sum before you build, not after the bill arrives.</p>",
   map:[["Sending letters by post vs courier","Haiku vs Sonnet per task"],["Only using courier when it must arrive tomorrow","Routing only hard tasks to the bigger model"],["Writing shorter letters","Trimming tokens per call"]],
   breaks:"A post office always delivers. A cheaper model sometimes gets the task wrong, so a mix only saves money if you've tested the cheap path.",
-  viz:{cap:"Slide how many calls go to Haiku. List prices per million tokens: Sonnet 5.5 $2 in / $10 out; Haiku 5.5 $0.10 in / $0.50 out (prompts up to 100k tokens)."},
+  viz:{cap:"Slide how many calls go to Haiku. List prices per million tokens: Sonnet 5.6 $2 in / $10 out; Haiku 5.5 $0.10 in / $0.50 out (prompts up to 100k tokens)."},
   play:{t:"Mix your models",inFig:1,build:function(root){
     root.innerHTML='<label class="sm">Calls sent to Haiku: <b id="l97">60%</b></label><input type="range" id="r97" min="0" max="100" step="10" value="60"><div id="v97"></div>';
     var r=root.querySelector("#r97");function draw(){root.querySelector("#l97").textContent=r.value+"%";root.querySelector("#v97").innerHTML=v97(+r.value);}

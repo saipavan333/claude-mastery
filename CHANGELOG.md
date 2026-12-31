@@ -9,6 +9,28 @@ The format loosely follows [Keep a Changelog](https://keepachangelog.com/).
 
 ---
 
+## 2026-12-30
+
+### Fixed (checked 2026-12-30 against Anthropic's own pages)
+- **Models:** Opus 5.6 and Sonnet 5.6 (both released 2026-12-21, same prices as 5.5) and **Fable 5.2** ($8 / $40, was $10 / $50)
+  replace the 5.5 / 5.1 names in lessons, diagrams, labs, facts and the glossary. Premium-to-small price gap is now 80x, not 100x.
+- **Structured outputs (9.5) rewritten.** On Opus 5.6 and Sonnet 5.6 the API no longer promises a schema match; a response can
+  stop with `schema_enforcement_failed`. The lesson now teaches one gate: read the answer only when `stop_reason` is `end_turn`.
+- **Thinking and max_tokens (9.1, 9.3, 9.5, 16.5).** Thinking is always on for Sonnet 5.6 and counts toward `max_tokens`,
+  so sample limits of 400-800 were raised to 2,000-4,000. Sonnet's default effort is now medium (was high).
+- **Home page and Start page dates** were typed in by hand ("October 2026"). They now come from `FACTS.reviewed`.
+- 9.7 warm-up arithmetic redone with current list prices.
+
+### Added
+- **Track 17, "Think Like an Expert"** (5 lessons, 5 labs): ask/assume/do sorter, hope-or-proof sorter, Sonnet 5.6 upgrade
+  checker, a live lab that calls the real Claude API with the learner's own practice key, and 30 daily drills.
+- **9.5 lab:** "The gate".
+- **Open in Claude** button on every prompt block, across all lessons.
+- Free, Pro and Team plan details updated (Sheets, Whiteboards, Claude Data, Duet).
+
+### Not re-checked this round (keep their 2026-11-03 stamp in facts.js)
+- Claude Code, Cowork, Chrome, Dashboards/Motion, Agent APIs, Agent Skills standard, MCP Python SDK.
+
 ## 2026-11-03
 
 ### Fixed (wrong facts, checked 2026-11-03 against Anthropic's own pages)

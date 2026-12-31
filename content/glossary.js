@@ -30,7 +30,7 @@ window.GLOSSARY = [
 {t:"multimodal",d:"Able to work with more than text — Claude can also read images, PDFs, and other visual inputs.",k:"foundations"},
 {t:"reasoning",d:"A model working through a problem in steps rather than answering instantly. Often improves accuracy on hard tasks.",k:"foundations"},
 {t:"extended thinking",d:"A mode where Claude reasons at length before answering, spending extra tokens to think — better for complex problems. On current models it runs as adaptive thinking, steered by the effort setting; the old fixed thinking budget is rejected.",k:"foundations"},
-{t:"adaptive thinking",d:"The current way Claude models think: the model decides how much to reason on each request, steered by the effort setting (low, medium, high, xhigh, max). On Opus 5.5 and Fable 5.1 it is always on.",k:"foundations"},
+{t:"adaptive thinking",d:"The current way Claude models think: the model decides how much to reason on each request, steered by the effort setting (low, medium, high, xhigh, max). On Opus 5.6, Sonnet 5.6 and Fable 5.2 it is always on.",k:"foundations"},
 {t:"effort parameter",d:"output_config.effort on the API: low, medium, high, xhigh or max. It sets how hard the model works — thinking depth, tool calls and total tokens. Defaults differ by model, so set it explicitly.",k:"builder"},
 {t:"API version",d:"The date sent in the anthropic-version header. 2026-10-21 is the current one (default in Python SDK 2.0+ and TypeScript SDK 1.0+); it removed temperature, top_p and top_k.",k:"builder"},
 {t:"chain of thought",d:"Prompting a model to reason step by step, which usually improves accuracy on multi-step problems.",k:"foundations"},
@@ -109,10 +109,10 @@ window.GLOSSARY = [
 {t:"API key",d:"A secret credential that authenticates your API requests and ties usage to your account. Keep it private.",k:"builder"},
 {t:"streaming",d:"Receiving a response token by token as it is generated, rather than waiting for the whole thing — feels faster and enables live UIs.",k:"builder"},
 {t:"vision",d:"Claude's ability to see and interpret images and PDFs passed to it — reading charts, screenshots, documents, and photos.",k:"builder"},
-{t:"structured output",d:"Forcing the API response into a defined shape (like validated JSON) so your code can rely on it every time.",k:"builder"},
+{t:"structured output",d:"Asking the API for an answer in a defined shape (a JSON schema). Read it only when stop_reason is end_turn: on Opus 5.6 and Sonnet 5.6 a response can, rarely, stop with schema_enforcement_failed instead.",k:"builder"},
 {t:"JSON",d:"A simple, structured data format of keys and values — the common way APIs exchange machine-readable data.",k:"builder"},
 {t:"schema",d:"A definition of the exact structure data must follow — field names, types, and rules — used to validate structured output.",k:"builder"},
-{t:"prompt caching",d:"Reusing a stored, unchanging part of a prompt across requests so you are not billed full price for it each time. Reads cost 10% of input on most models (5% on Opus 5.5 and Sonnet 5.5, 2.5% on Fable 5.1); writes cost 1.25× (5-minute) or 2× (1-hour).",k:"builder"},
+{t:"prompt caching",d:"Reusing a stored, unchanging part of a prompt across requests so you are not billed full price for it each time. Reads cost 10% of input on most models (5% on Opus 5.6 and Sonnet 5.6, 2.5% on Fable 5.2); writes cost 1.25× (5-minute) or 2× (1-hour).",k:"builder"},
 {t:"cache",d:"Stored data kept for fast reuse. In the API, cached prompt prefixes cut cost and latency on repeated context.",k:"builder"},
 {t:"batch",d:"Submitting many requests together for asynchronous processing at a large discount, when you do not need instant answers.",k:"builder"},
 {t:"batch processing",d:"Running a large set of API requests as one asynchronous job, trading immediacy for a significant price cut.",k:"builder"},
@@ -236,5 +236,8 @@ window.GLOSSARY = [
 {t:"ROI",d:"Return on Investment — the value gained relative to the cost or effort spent. Employers prize AI work that delivers measurable ROI.",k:"operator"},
 {t:"agency",d:"A business that delivers services with a team, scaling beyond what one freelancer can do alone.",k:"operator"},
 {t:"contract",d:"A written agreement defining scope, price, timelines, and terms — protecting both you and the client.",k:"operator"},
-{t:"portfolio piece",d:"A single showcased project in your portfolio that demonstrates a specific capability to clients or employers.",k:"operator"}
+{t:"portfolio piece",d:"A single showcased project in your portfolio that demonstrates a specific capability to clients or employers.",k:"operator"},
+{t:"stop_reason",d:"The note on every API answer that says why Claude stopped. end_turn means it finished; max_tokens means it ran out of room; tool_use means it wants a tool; schema_enforcement_failed means it couldn't fit your form.",k:"builder"},
+{t:"breaking change",d:"An update that makes working code stop working, or work differently, until you change it.",k:"builder"},
+{t:"migration guide",d:"The page that lists what changed between two versions and how to move safely.",k:"builder"}
 ];

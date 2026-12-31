@@ -68,8 +68,8 @@ var E=window.EASE, VZ=window.VZ;
 (function(){
   var W=480,s=VZ.scene(W,262,"Output price per million tokens for each current model, and the selection rule");
   s.text(W/2,16,"OUTPUT PRICE PER 1M TOKENS (API LIST PRICE)","sm h");
-  var rows=[["Haiku 5.5","$0.50*",0.5,"e"],["Sonnet 5.5","$10",10,"t"],["Opus 5.5","$20",20,"a"],["Fable 5.1","$50",50,"v"]];
-  rows.forEach(function(r,i){var y=34+i*34;s.text(14,y+11,r[0],"tx b","start");s.bar(110,y,300,22,Math.max(r[2]/50,0.012),r[3]);s.text(420,y+11,r[1],"tx","start");});
+  var rows=[["Haiku 5.5","$0.50*",0.5,"e"],["Sonnet 5.6","$10",10,"t"],["Opus 5.6","$20",20,"a"],["Fable 5.2","$40",40,"v"]];
+  rows.forEach(function(r,i){var y=34+i*34;s.text(14,y+11,r[0],"tx b","start");s.bar(110,y,300,22,Math.max(r[2]/40,0.012),r[3]);s.text(420,y+11,r[1],"tx","start");});
   var a=s.box(14,182,140,50,"Start: Sonnet","the workhorse","t"),b=s.box(326,182,140,50,"Escalate","Opus, then Fable","a"),c=s.box(170,182,140,50,"Descend","Haiku for volume","e");
   s.link(a,b,"high stakes or it fails",{bend:-34,ly:-6});s.link(a,c,"simple + many");
   s.text(W/2,252,"* Haiku 5.5 price for prompts up to 100k tokens","sm");

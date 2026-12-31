@@ -101,7 +101,7 @@ window.CHEATSHEETS = [
   ["streaming","Receive tokens as generated for snappy, live interfaces."],
   ["vision & PDFs","Pass images and documents; Claude reads charts, screenshots, and files."],
   ["tool use","Define functions Claude can call, then feed results back — giving it hands."],
-  ["structured output","Constrain replies to a schema so your code gets reliable JSON."],
+  ["structured output","Constrain replies to a JSON schema. Parse only when stop_reason is end_turn; otherwise retry or send to a person."],
   ["prompt caching","Reuse unchanging prompt prefixes for a large discount on repeated context."],
   ["batch","Submit many requests asynchronously for a big price cut when speed is not critical."],
   ["cost engineering","Right model + caching + batching + tight tokens = economics that work."],
@@ -164,5 +164,17 @@ window.CHEATSHEETS = [
   ["engineering > the AI call","What makes a product is the reliability, economics, and security around the model call."],
   ["momentum over perfection","Ship, get visible, iterate from reality. The first step is the one most people skip."],
   ["never stop learning","The durable edge is continuing to learn and build as the field moves."]
+]},
+{tid:"t17", title:"Track 17 — Think Like an Expert", items:[
+  ["four boxes","The need, what done looks like, your guesses, and the one question that changes the plan."],
+  ["ask / assume / do","Judge by the cost of being wrong. Can't undo it? Ask. Easy to fix? Assume and say so. Obvious? Just do it."],
+  ["ladder of proof","Hope, looked at it, ran it, ran it with a known answer, tried to break it on the real thing."],
+  ["check the check","A surprising result is often a broken test. Try it on something you know is fine."],
+  ["evidence, not confidence","Never «are you sure?». Ask «how do you know, and where can I see it?»"],
+  ["loud vs quiet changes","Loud ones crash. Quiet ones run for weeks before anybody notices."],
+  ["upgrade in five","Read the guide, fix the loud, test 20 of your own examples, move a little, keep a way back."],
+  ["fair test","Guess first, change one thing, run it three times, write one line."],
+  ["the gate","Read the answer only when stop_reason is end_turn."],
+  ["daily drill","Fifteen minutes, something real, you first and then Claude, end with «Today I learned»."]
 ]}
 ];

@@ -18,7 +18,7 @@ var K = {
 "2.2": "Tell a friend «get snacks» and you get chips. Tell them «two packets of salted peanuts, under ₹50, from the shop near the gate» and you get exactly that. Clear, direct instructions are the second message.",
 "2.3": "When the art teacher shows one finished drawing before you start, everyone's work suddenly looks closer to what she wanted. Examples do the same for Claude — they show the target instead of describing it.",
 "2.4": "A form with boxes (Name: ___, Class: ___) gets neater answers than a blank page. XML tags and output formats are the boxes you draw for Claude's answer.",
-"2.5": "In a maths test, writing your working on rough paper catches mistakes that mental arithmetic misses — but you don't need rough paper to add 2 + 3. Thinking is the rough paper. On today's models Claude decides how much rough paper to use; you set how hard it should try (the effort setting), and on Opus 5.5 and Fable 5.1 you can't take the paper away at all.",
+"2.5": "In a maths test, writing your working on rough paper catches mistakes that mental arithmetic misses — but you don't need rough paper to add 2 + 3. Thinking is the rough paper. On today's models Claude decides how much rough paper to use; you set how hard it should try (the effort setting), and on Opus 5.6, Sonnet 5.6 and Fable 5.2 you can't take the paper away at all.",
 "2.6": "A school play: the same student acts very differently as the king, the doctor or the villain, depending on the role card they are handed. The system prompt is the role card.",
 "2.7": "Nobody gets a drawing perfect on the first sketch. You draw, the teacher says «bigger sun, darker trees», you redraw. A conversation with Claude is the same loop of draft, feedback, redraft.",
 /* Track 3 — Advanced Prompting */
@@ -70,7 +70,7 @@ var K = {
 "9.2": "Claude has no memory between calls, like a goldfish. Each time, you hand it the whole conversation written on a scroll, plus a card of house rules (the system prompt).",
 "9.3": "Like showing a classmate a photo of the blackboard or a scanned worksheet: Claude can read images and PDFs, not just typed words.",
 "9.4": "Claude can't press buttons itself. It writes a note saying «please look up order 77», your program does it, and hands the answer back. Tools are the notes it can pass.",
-"9.5": "A form with fixed boxes that the pen physically can't write outside of. Structured outputs make Claude's answer fit your boxes exactly — unless the pen refuses or runs out of ink (a refusal, or hitting max_tokens), so check for that first.",
+"9.5": "A form with fixed boxes. Structured outputs make Claude fill in your boxes and nothing else. Once in a while a form comes back unfinished, so a good office clerk looks for the «completed» stamp before filing it. That stamp is stop_reason = end_turn.",
 "9.6": "Photocopying the same 30-page textbook for every student is expensive; keeping one copy in the class library and letting everyone read it is cheap. Caching keeps the unchanging part ready so you don't pay full price for it every time — but the librarian throws the copy away if nobody reads it for five minutes (or an hour, if you paid for the longer shelf), and only your own school's students can use it. Batching is posting letters by regular mail instead of courier: slower, half the price.",
 "9.7": "Planning a school trip budget: cheaper bus for the long road, a taxi only where it's needed, packed lunches instead of restaurants. Cost engineering is choosing the cheapest option that still does the job well.",
 "9.8": "The science fair project you actually build and show: not just the idea, but a working model, a poster, and a price label.",
@@ -121,7 +121,13 @@ var K = {
 "16.3": "A cousin who can now run whole website errands by themselves — and still stops to ask before paying or sending anything.",
 "16.4": "You write a recipe card once, and any kitchen that follows the same card format — Claude's app, Claude Code, the API — can cook it.",
 "16.5": "A smart filing cabinet: you drop in a stack of receipts once, and the helper reads them, fills a table, and flags any it couldn't read clearly.",
-"16.6": "Instead of making «a game», you make «a revision game for Class 10 maths» and sell it to every school that teaches Class 10 maths."
+"16.6": "Instead of making «a game», you make «a revision game for Class 10 maths» and sell it to every school that teaches Class 10 maths.",
+/* Track 17 — Think Like an Expert */
+"17.1": "Your little sister says «I'm hungry». Does she want dinner, a biscuit, or just some attention? A good brother works that out before he starts cooking.",
+"17.2": "«I did my homework» is a claim. The notebook is the proof. Always ask to see the notebook, even when the person talking is you.",
+"17.3": "A new teacher arrives. She's better than the old one, but she doesn't accept pencil. Read her rules on day one, or you'll lose marks for something silly.",
+"17.4": "You can read a hundred recipes and still burn the rice. This is the kitchen. Change one thing at a time and taste it.",
+"17.5": "Nobody learns to ride a bicycle from a book. Fifteen wobbly minutes a day, and one morning you notice you're just riding."
 };
 Object.keys(K).forEach(function(id){ if(L[id]) L[id].kid = K[id]; });
 window.KID_ANALOGIES = K;

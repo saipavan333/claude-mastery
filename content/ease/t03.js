@@ -1,5 +1,5 @@
 /* Pass 2 — Track 3 (Advanced Prompting). Prefill status (400 on current
-   models) follows the pass-1 verified fix (Opus 5.5 migration guide). */
+   models) follows the pass-1 verified fix (Opus 5.6 migration guide). */
 (function(){
 var E=window.EASE, VZ=window.VZ;
 
@@ -59,7 +59,7 @@ E["3.2"]={
   var p=s.box(14,196,170,50,"API prefill","old trick","r"),x=s.box(216,196,170,50,"400 error","on current models","r");
   s.link(p,x,null,{dash:1});
   E["3.3"]={
-    plain:"<p>The first words of an answer steer everything after them. So it pays to control how Claude's answer starts.</p><p>In chat, just say it: «Begin directly with the table.» When a program needs an exact shape, like JSON, use <b>structured outputs</b> on the API: you give a schema and the answer must match it.</p><p>An older trick was to «prefill», writing the first words of Claude's reply yourself. Current models reject that on the API with an error.</p>",
+    plain:"<p>The first words of an answer steer everything after them. So it pays to control how Claude's answer starts.</p><p>In chat, just say it: «Begin directly with the table.» When a program needs an exact shape, like JSON, use <b>structured outputs</b> on the API: you give a schema and the answer comes back in that shape (check the stop reason first, Lesson 9.5).</p><p>An older trick was to «prefill», writing the first words of Claude's reply yourself. Current models reject that on the API with an error.</p>",
     map:[["A fill-in-the-blank worksheet","An extraction contract or schema"],["«Start your answer with: The result is»","An instruction about how to begin"],["Boxes on the sheet","Required fields in the output"]],
     breaks:"A worksheet can't stop a student leaving a box empty. Claude can also refuse or run out of room, so code should check why it stopped before trusting the shape.",
     viz:{svg:s.svg(),cap:"Two ways that work today (top) and the old prefill trick that current models reject (bottom)."},

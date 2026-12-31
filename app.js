@@ -39,6 +39,8 @@ function logStudyDay(){var days=LSget("days",[]);var t=todayStr();if(days.indexO
 function daysSince(dateStr){if(!dateStr)return null;var d=new Date(dateStr+"T00:00:00");if(isNaN(d))return null;return Math.round((new Date()-d)/86400000);}
 function factStale(dateStr){var n=daysSince(dateStr);var win=(window.FACTS&&FACTS.staleDays)||120;return n!=null&&n>win;}
 function factReviewed(){return (window.FACTS&&FACTS.reviewed)||"";}
+/* "2026-12-30" -> "December 2026": every on-screen month comes from FACTS.reviewed, never typed by hand */
+function factMonth(){var m=/^(\d{4})-(\d{2})/.exec(factReviewed());return m?["January","February","March","April","May","June","July","August","September","October","November","December"][+m[2]-1]+" "+m[1]:"";}
 function verifiedBadge(dateStr){
   var d=dateStr||factReviewed();if(!d)return "";
   var stale=factStale(d);
@@ -215,7 +217,7 @@ function renderHome(){
   if(heroStop){heroStop();heroStop=null}
   var v=$("#view");
   var h='<section id="hero"><canvas id="loom" aria-hidden="true"></canvas><div class="hero-in">'+
-    '<span class="kicker">Verified against official docs · October 2026</span>'+
+    '<span class="kicker">Verified against official docs · '+esc(factMonth())+'</span>'+
     '<h1>Master <span class="gx">Claude</span>.<br>Then get paid for it.</h1>'+
     '<p class="sub">The complete operator’s course: how Claude works, prompting craft, the app, Cowork, Claude Code, MCP, the API, agents — and three full tracks on turning the skill into income. Plain English. Interactive labs. Real 2026 numbers.</p>'+
     '<div class="hero-cta">'+(hasProgress()?
@@ -499,6 +501,12 @@ function renderLesson(id){
         }
       });
     });
+  });
+  // "Open in Claude": every real prompt is one click from being tried (code files are left alone)
+  $$(".pblock.prompt",v).forEach(function(p){
+    var pre=$("pre",p),lab=$(".ph span",p);if(!pre||(lab&&/\.(py|js|ts|json|md|sh|ya?ml|html)\b/i.test(lab.textContent)))return;
+    var url="https://claude.ai/new?q="+encodeURIComponent(pre.textContent);if(url.length>7500)return; // too long for a link; copy still works
+    var a=document.createElement("a");a.className="openbtn";a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Open in Claude ↗";p.appendChild(a);
   });
   // copy buttons
   $$(".copybtn",v).forEach(function(b){b.addEventListener("click",function(){
@@ -1143,7 +1151,7 @@ function renderStart(){
   '<li><b>Minute 16–19:</b> Do lesson 1.1’s “Do it for real” exercise in an actual Claude tab.</li>'+
   '<li><b>Minute 19–20:</b> Open <a href="#cards">Flashcards</a>, answer whatever is due (today: 1 card). Stop. You’re done for day one.</li></ul>'+
   '<div class="callout gold"><b>The daily loop:</b> one lesson → its lab → its real-tool exercise → quiz → mark complete → flashcards due that day. 30–45 minutes. Miss a day? Just continue — the streak counter forgives what matters: coming back.</div>'+
-  '<div class="callout note"><b>Five rules.</b> 1) Do the real-tool exercises — reading about Claude without using Claude is how you stay average. 2) Wrong quiz answers are the course working, not failing. 3) One lesson per sitting beats four lessons on Sunday. 4) The money tracks (11–13) will tempt you to skip ahead — the people who make money are the ones who didn’t. 5) When a fact might have changed after October 2026, the lesson tells you exactly where to check.</div>'+
+  '<div class="callout note"><b>Five rules.</b> 1) Do the real-tool exercises — reading about Claude without using Claude is how you stay average. 2) Wrong quiz answers are the course working, not failing. 3) One lesson per sitting beats four lessons on Sunday. 4) The money tracks (11–13) will tempt you to skip ahead — the people who make money are the ones who didn’t. 5) When a fact might have changed after '+esc(factMonth())+', the lesson tells you exactly where to check.</div>'+
   '</div></div>';
   v.innerHTML=h;
 }

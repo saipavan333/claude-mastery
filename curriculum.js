@@ -3,8 +3,8 @@
    curriculum.js — the dependency-ordered roadmap (single source of truth)
    Phases: A Foundations → B The Craft → C Power User → D Builder → E Operator
    Levels: L1 Foundation · L2 Practitioner · L3 Expert
-   Verified against official docs October 2026. Course content stamps
-   fast-moving facts with "as of October 2026".
+   Verified against official docs December 2026. Volatile facts live in
+   content/facts.js with the date each was last checked.
    ============================================================= */
 /* Helper available to all content files (loaded first): renders an
    escaped prompt/code block with header label + copy button. */
@@ -18,7 +18,7 @@ window.LESSONS = window.LESSONS || {};
 window.COURSE = {
   name: "Claude Mastery",
   tagline: "Zero to Operator — the complete course on Claude",
-  version: "1.3 · November 2026",
+  version: "1.4 · December 2026",
   phases: [
     { id: "A", name: "Foundations", blurb: "How Claude actually works — the mental model everything else stands on." },
     { id: "B", name: "The Craft", blurb: "Prompting: the highest-leverage skill of the decade." },
@@ -208,5 +208,15 @@ window.TRACKS = [
       { id: "16.4", title: "Build-Along: Ship a Skill (Skills API)", min: 20 },
       { id: "16.5", title: "Build-Along: The Document-Intelligence Agent (Files API)", min: 22 },
       { id: "16.6", title: "Sell a Vertical: Industry Plugins & the Packaged Agent", min: 18 }
+    ]},
+  { id: "t17", n: 17, phase: "E", icon: "✦", level: "L3",
+    title: "Think Like an Expert",
+    blurb: "The habits behind good answers, in plain English: find the real question, prove your answer, stay calm when models change, run live experiments on the real API, then 30 short drills to make it stick.",
+    lessons: [
+      { id: "17.1", title: "Find the Question Behind the Question", min: 12 },
+      { id: "17.2", title: "Prove It: Hope, Clue or Proof?", min: 14 },
+      { id: "17.3", title: "When the Model Changes: Upgrade Calmly", min: 15 },
+      { id: "17.4", title: "The Live Lab: Talk to the Real API", min: 20 },
+      { id: "17.5", title: "Thirty Days of Practice", min: 10 }
     ]}
 ];
